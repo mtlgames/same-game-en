@@ -1,0 +1,10 @@
+# Cold boot: title, mode select, first entry (さめがめ), then Start through the screens after it.
+400 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
