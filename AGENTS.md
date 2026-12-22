@@ -13,6 +13,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Identity: `python -X utf8 tools/rebuild.py` (phase-3 check: unpack + repack = the original ROM); after a change to it, `python -X utf8 tools/debug/moved.py` (all blocks moved, 64 scenes compared with the original; run it in the background)
 - Marker:   `python -X utf8 tools/marker_check.py` (phase-5 check: marker and torture builds, text layer compared pixel by pixel, box gate; about a minute); `build.py --marker` = every message as `[id] The quick brown fox...`
 - Text:     `python -X utf8 tools/gametext.py` (phase-4 check: script/ against the ROM, roundtrip + coverage); `... dump` rewrites `jp`, keeps `en`
+- Script:   `python -X utf8 tools/batches.py lint | fit "text" --id ID | fix FILE.tsv` (all of `script/`, graphics text too); `python -X utf8 tools/translate_check.py` (phase-6 check; after any text edit run `tools/review.py text` and `story`, see `docs/review.md`)
+- Graphics: `tools/gfx.py` (what is drawn), `tools/art.py` (import), `tools/letters.py` (sheets in `font/`), `tools/ppu.py` (layers of a `tour.py --dump`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 

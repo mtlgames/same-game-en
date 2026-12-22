@@ -121,6 +121,7 @@ L.on_frame(function(n)
     if (wait and n >= wait) or (steps_left and n - stepAt > (steps_left.delay or 0) + (steps_left.limit or 700)) then
       local fresh = n - proofAt <= PROOF_AGE
       L.shot(name .. ".png")
+      if DUMP then L.dump_ppu(name) end  -- <scene>.vram.bin, .pal.bin, .oam.bin, .ppu.txt
       L.log(string.format("MULTI %s frames %d mode %02X proof %s steps %s", name, n - t0, peek(0x7E0041),
         scene.proof and tostring(fresh) or "-", steps_left and "LEFT " .. step or "done"))
       wait, idx, phase = nil, idx + 1, "loading"

@@ -4,241 +4,241 @@
    "id": "points_easy.1",
    "score": 250,
    "jp": "かんたん",
-   "en": ""
+   "en": "Easy"
   },
   {
    "id": "points_easy.2",
    "score": 200,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "points_easy.3",
    "score": 150,
    "jp": "とくてん",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "points_easy.4",
    "score": 100,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Top"
   },
   {
    "id": "points_easy.5",
    "score": 50,
    "jp": "でーた",
-   "en": ""
+   "en": "Five"
   },
   {
    "id": "points_normal.1",
    "score": 500,
    "jp": "ふつう",
-   "en": ""
+   "en": "Fair"
   },
   {
    "id": "points_normal.2",
    "score": 400,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "points_normal.3",
    "score": 300,
    "jp": "とくてん",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "points_normal.4",
    "score": 200,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Top"
   },
   {
    "id": "points_normal.5",
    "score": 100,
    "jp": "でーた",
-   "en": ""
+   "en": "Five"
   },
   {
    "id": "points_hard.1",
    "score": 1000,
    "jp": "むずかし",
-   "en": ""
+   "en": "Hard"
   },
   {
    "id": "points_hard.2",
    "score": 800,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "points_hard.3",
    "score": 600,
    "jp": "とくてん",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "points_hard.4",
    "score": 400,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Top"
   },
   {
    "id": "points_hard.5",
    "score": 200,
    "jp": "でーた",
-   "en": ""
+   "en": "Five"
   },
   {
    "id": "points_maniac.1",
    "score": 1000,
    "jp": "すぺしゃ",
-   "en": ""
+   "en": "Spec"
   },
   {
    "id": "points_maniac.2",
    "score": 800,
    "jp": "るだよー",
-   "en": ""
+   "en": "ial!"
   },
   {
    "id": "points_maniac.3",
    "score": 600,
    "jp": "とくてん",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "points_maniac.4",
    "score": 400,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Top"
   },
   {
    "id": "points_maniac.5",
    "score": 200,
    "jp": "でーた",
-   "en": ""
+   "en": "Five"
   },
   {
    "id": "left_easy.1",
    "score": 10,
    "jp": "かんたん",
-   "en": ""
+   "en": "Easy"
   },
   {
    "id": "left_easy.2",
    "score": 12,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "left_easy.3",
    "score": 16,
    "jp": "のこり",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "left_easy.4",
    "score": 18,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Few"
   },
   {
    "id": "left_easy.5",
    "score": 20,
    "jp": "でーた",
-   "en": ""
+   "en": "Left"
   },
   {
    "id": "left_normal.1",
    "score": 10,
    "jp": "ふつう",
-   "en": ""
+   "en": "Fair"
   },
   {
    "id": "left_normal.2",
    "score": 15,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "left_normal.3",
    "score": 20,
    "jp": "のこり",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "left_normal.4",
    "score": 25,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Few"
   },
   {
    "id": "left_normal.5",
    "score": 30,
    "jp": "でーた",
-   "en": ""
+   "en": "Left"
   },
   {
    "id": "left_hard.1",
    "score": 10,
    "jp": "むずかし",
-   "en": ""
+   "en": "Hard"
   },
   {
    "id": "left_hard.2",
    "score": 20,
    "jp": "さめがめ",
-   "en": ""
+   "en": "Same"
   },
   {
    "id": "left_hard.3",
    "score": 30,
    "jp": "のこり",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "left_hard.4",
    "score": 40,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Few"
   },
   {
    "id": "left_hard.5",
    "score": 50,
    "jp": "でーた",
-   "en": ""
+   "en": "Left"
   },
   {
    "id": "left_maniac.1",
    "score": 10,
    "jp": "すぺしゃ",
-   "en": ""
+   "en": "Spec"
   },
   {
    "id": "left_maniac.2",
    "score": 20,
    "jp": "るだよー",
-   "en": ""
+   "en": "ial!"
   },
   {
    "id": "left_maniac.3",
    "score": 30,
    "jp": "のこり",
-   "en": ""
+   "en": "Game"
   },
   {
    "id": "left_maniac.4",
    "score": 40,
    "jp": "とっぷご",
-   "en": ""
+   "en": "Few"
   },
   {
    "id": "left_maniac.5",
    "score": 50,
    "jp": "でーた",
-   "en": ""
+   "en": "Left"
   }
  ]
 }

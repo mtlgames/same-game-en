@@ -16,6 +16,7 @@ sys.path.append(str(ROOT / "tools"))
 import check_rom  # noqa: E402
 import engine  # noqa: E402
 import gametext  # noqa: E402
+import gfx  # noqa: E402
 import rebuild  # noqa: E402
 
 SRC = ROOT / "rom" / "Same Game (Japan).sfc"
@@ -29,6 +30,7 @@ def build(out=OUT, script=None):
     original = SRC.read_bytes()
     blocks, _ = rebuild.unpack(original)
     base, strings = gametext.apply(original, script=script)
+    base, blocks = gfx.apply(base, blocks)
     rom, _ = rebuild.pack(engine.apply(base), blocks, strings)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)

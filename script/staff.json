@@ -6,7 +6,7 @@
    "x": 13,
    "y": 4,
    "jp": "STAFF",
-   "en": ""
+   "en": "STAFF"
   },
   {
    "id": "s01.2",
@@ -14,7 +14,7 @@
    "x": 6,
    "y": 8,
    "jp": "SAMEGAME PROJECT TEAM",
-   "en": ""
+   "en": "SAME GAME PROJECT TEAM"
   },
   {
    "id": "s02.1",
@@ -22,7 +22,7 @@
    "x": 10,
    "y": 4,
    "jp": "GAME DESIGN",
-   "en": ""
+   "en": "GAME DESIGN"
   },
   {
    "id": "s02.2",
@@ -30,7 +30,7 @@
    "x": 8,
    "y": 8,
    "jp": "FUJIWARA SHIGEKI",
-   "en": ""
+   "en": "SHIGEKI FUJIWARA"
   },
   {
    "id": "s03.1",
@@ -38,7 +38,7 @@
    "x": 10,
    "y": 4,
    "jp": "GAME DESIGN",
-   "en": ""
+   "en": "GAME DESIGN"
   },
   {
    "id": "s03.2",
@@ -46,7 +46,7 @@
    "x": 10,
    "y": 8,
    "jp": "YASUDA KEIGO",
-   "en": ""
+   "en": "KEIGO YASUDA"
   },
   {
    "id": "s03.3",
@@ -54,7 +54,7 @@
    "x": 10,
    "y": 10,
    "jp": "SASAKI SHIN",
-   "en": ""
+   "en": "SHIN SASAKI"
   },
   {
    "id": "s04.1",
@@ -62,7 +62,7 @@
    "x": 1,
    "y": 4,
    "jp": "SAMEGAME ORIGINAL GAME DESIGN",
-   "en": ""
+   "en": "ORIGINAL SAME GAME DESIGN"
   },
   {
    "id": "s04.2",
@@ -70,7 +70,7 @@
    "x": 11,
    "y": 8,
    "jp": "KYOTO 1992",
-   "en": ""
+   "en": "KYOTO 1992"
   },
   {
    "id": "s05.1",
@@ -78,7 +78,7 @@
    "x": 1,
    "y": 4,
    "jp": "TSUMEGAME ORIGINAL GAME DESIGN",
-   "en": ""
+   "en": "ORIGINAL TSUME GAME DESIGN"
   },
   {
    "id": "s05.2",
@@ -86,7 +86,7 @@
    "x": 7,
    "y": 8,
    "jp": "TAKAHASHI KEN 1993",
-   "en": ""
+   "en": "KEN TAKAHASHI 1993"
   },
   {
    "id": "s06.1",
@@ -94,7 +94,7 @@
    "x": 11,
    "y": 4,
    "jp": "PROGRAMMER",
-   "en": ""
+   "en": "PROGRAMMER"
   },
   {
    "id": "s06.2",
@@ -102,7 +102,7 @@
    "x": 8,
    "y": 8,
    "jp": "KOSAKA YASUHIRO",
-   "en": ""
+   "en": "YASUHIRO KOSAKA"
   },
   {
    "id": "s07.1",
@@ -110,7 +110,7 @@
    "x": 11,
    "y": 4,
    "jp": "PROGRAMMER",
-   "en": ""
+   "en": "PROGRAMMER"
   },
   {
    "id": "s07.2",
@@ -118,7 +118,7 @@
    "x": 10,
    "y": 8,
    "jp": "NAGATA ATSUO",
-   "en": ""
+   "en": "ATSUO NAGATA"
   },
   {
    "id": "s08.1",
@@ -126,7 +126,7 @@
    "x": 11,
    "y": 4,
    "jp": "PROGRAMMER",
-   "en": ""
+   "en": "PROGRAMMER"
   },
   {
    "id": "s08.2",
@@ -134,7 +134,7 @@
    "x": 6,
    "y": 8,
    "jp": "TAKASHIMA TETSUHARU",
-   "en": ""
+   "en": "TETSUHARU TAKASHIMA"
   },
   {
    "id": "s09.1",
@@ -142,7 +142,7 @@
    "x": 7,
    "y": 4,
    "jp": "CHARACTER DESIGNER",
-   "en": ""
+   "en": "CHARACTER DESIGNER"
   },
   {
    "id": "s09.2",
@@ -150,7 +150,7 @@
    "x": 10,
    "y": 8,
    "jp": "MIZUNO SYOUJI",
-   "en": ""
+   "en": "SYOUJI MIZUNO"
   },
   {
    "id": "s09.3",
@@ -158,7 +158,7 @@
    "x": 10,
    "y": 10,
    "jp": "YOSHIMI NAOTO",
-   "en": ""
+   "en": "NAOTO YOSHIMI"
   },
   {
    "id": "s10.1",
@@ -166,7 +166,7 @@
    "x": 7,
    "y": 4,
    "jp": "CHARACTER DESIGNER",
-   "en": ""
+   "en": "CHARACTER DESIGNER"
   },
   {
    "id": "s10.2",
@@ -174,7 +174,7 @@
    "x": 13,
    "y": 8,
    "jp": "COCKPIT",
-   "en": ""
+   "en": "COCKPIT"
   },
   {
    "id": "s10.3",
@@ -182,7 +182,7 @@
    "x": 8,
    "y": 10,
    "jp": "NATSUME KUNIHIKO",
-   "en": ""
+   "en": "KUNIHIKO NATSUME"
   },
   {
    "id": "s11.1",
@@ -190,7 +190,7 @@
    "x": 12,
    "y": 4,
    "jp": "DESIGNER",
-   "en": ""
+   "en": "DESIGNER"
   },
   {
    "id": "s11.2",
@@ -198,7 +198,7 @@
    "x": 9,
    "y": 8,
    "jp": "SHIMODA KAZUE",
-   "en": ""
+   "en": "KAZUE SHIMODA"
   },
   {
    "id": "s11.3",
@@ -206,7 +206,7 @@
    "x": 10,
    "y": 10,
    "jp": "IHARA AKEMI",
-   "en": ""
+   "en": "AKEMI IHARA"
   },
   {
    "id": "s12.1",
@@ -214,7 +214,7 @@
    "x": 12,
    "y": 4,
    "jp": "DESIGNER",
-   "en": ""
+   "en": "DESIGNER"
   },
   {
    "id": "s12.2",
@@ -222,7 +222,7 @@
    "x": 9,
    "y": 8,
    "jp": "KAKUTANI MIKA",
-   "en": ""
+   "en": "MIKA KAKUTANI"
   },
   {
    "id": "s12.3",
@@ -230,7 +230,7 @@
    "x": 11,
    "y": 10,
    "jp": "NITTA MIHO",
-   "en": ""
+   "en": "MIHO NITTA"
   },
   {
    "id": "s13.1",
@@ -238,7 +238,7 @@
    "x": 12,
    "y": 4,
    "jp": "DESIGNER",
-   "en": ""
+   "en": "DESIGNER"
   },
   {
    "id": "s13.2",
@@ -246,7 +246,7 @@
    "x": 11,
    "y": 8,
    "jp": "YUTAKANPEI",
-   "en": ""
+   "en": "YUTAKANPEI"
   },
   {
    "id": "s13.3",
@@ -254,7 +254,7 @@
    "x": 9,
    "y": 10,
    "jp": "MATSUURA KOJI",
-   "en": ""
+   "en": "KOJI MATSUURA"
   },
   {
    "id": "s14.1",
@@ -262,7 +262,7 @@
    "x": 12,
    "y": 4,
    "jp": "DESIGNER",
-   "en": ""
+   "en": "DESIGNER"
   },
   {
    "id": "s14.2",
@@ -270,7 +270,7 @@
    "x": 9,
    "y": 8,
    "jp": "URITA TOMOAKI",
-   "en": ""
+   "en": "TOMOAKI URITA"
   },
   {
    "id": "s14.3",
@@ -278,7 +278,7 @@
    "x": 8,
    "y": 10,
    "jp": "OGASAWARA HIRONO",
-   "en": ""
+   "en": "HIRONO OGASAWARA"
   },
   {
    "id": "s15.1",
@@ -286,7 +286,7 @@
    "x": 12,
    "y": 4,
    "jp": "DESIGNER",
-   "en": ""
+   "en": "DESIGNER"
   },
   {
    "id": "s15.2",
@@ -294,7 +294,7 @@
    "x": 11,
    "y": 8,
    "jp": "NONAKINPEI",
-   "en": ""
+   "en": "NONAKINPEI"
   },
   {
    "id": "s16.1",
@@ -302,7 +302,7 @@
    "x": 10,
    "y": 4,
    "jp": "CG DESIGNER",
-   "en": ""
+   "en": "CG DESIGNER"
   },
   {
    "id": "s16.2",
@@ -310,7 +310,7 @@
    "x": 8,
    "y": 8,
    "jp": "TAKIYAMA HITOSHI",
-   "en": ""
+   "en": "HITOSHI TAKIYAMA"
   },
   {
    "id": "s16.3",
@@ -318,7 +318,7 @@
    "x": 7,
    "y": 10,
    "jp": "SEKIJIMA TOSHIHUMI",
-   "en": ""
+   "en": "TOSHIHUMI SEKIJIMA"
   },
   {
    "id": "s17.1",
@@ -326,7 +326,7 @@
    "x": 9,
    "y": 4,
    "jp": "MUSIC COMPOSER",
-   "en": ""
+   "en": "MUSIC COMPOSER"
   },
   {
    "id": "s17.2",
@@ -334,7 +334,7 @@
    "x": 11,
    "y": 8,
    "jp": "DAN KOUSAKU",
-   "en": ""
+   "en": "KOUSAKU DAN"
   },
   {
    "id": "s18.1",
@@ -342,7 +342,7 @@
    "x": 3,
    "y": 4,
    "jp": "MUSIC COMPOSE AND ARRANGE",
-   "en": ""
+   "en": "COMPOSITION AND ARRANGEMENT"
   },
   {
    "id": "s18.2",
@@ -350,7 +350,7 @@
    "x": 9,
    "y": 8,
    "jp": "JOE DOWN STUDIO",
-   "en": ""
+   "en": "JOE DOWN STUDIO"
   },
   {
    "id": "s19.1",
@@ -358,7 +358,7 @@
    "x": 8,
    "y": 4,
    "jp": "SOUND PROGRAMMER",
-   "en": ""
+   "en": "SOUND PROGRAMMER"
   },
   {
    "id": "s19.2",
@@ -366,7 +366,7 @@
    "x": 8,
    "y": 8,
    "jp": "FURUYA HIROMICHI",
-   "en": ""
+   "en": "HIROMICHI FURUYA"
   },
   {
    "id": "s20.1",
@@ -374,7 +374,7 @@
    "x": 8,
    "y": 4,
    "jp": "SOUND PROGRAMMER",
-   "en": ""
+   "en": "SOUND PROGRAMMER"
   },
   {
    "id": "s20.2",
@@ -382,7 +382,7 @@
    "x": 7,
    "y": 8,
    "jp": "SAWAGUCHI KAZUHIKO",
-   "en": ""
+   "en": "KAZUHIKO SAWAGUCHI"
   },
   {
    "id": "s21.1",
@@ -390,7 +390,7 @@
    "x": 12,
    "y": 4,
    "jp": "DIRECTOR",
-   "en": ""
+   "en": "DIRECTOR"
   },
   {
    "id": "s21.2",
@@ -398,7 +398,7 @@
    "x": 8,
    "y": 8,
    "jp": "ISHIKAWA MASAKO",
-   "en": ""
+   "en": "MASAKO ISHIKAWA"
   },
   {
    "id": "s21.3",
@@ -406,7 +406,7 @@
    "x": 8,
    "y": 10,
    "jp": "BOMBER FUJIWARA",
-   "en": ""
+   "en": "BOMBER FUJIWARA"
   },
   {
    "id": "s22.1",
@@ -414,7 +414,7 @@
    "x": 12,
    "y": 4,
    "jp": "PRODUCER",
-   "en": ""
+   "en": "PRODUCER"
   },
   {
    "id": "s22.2",
@@ -422,7 +422,7 @@
    "x": 11,
    "y": 8,
    "jp": "IMAI TAKEO",
-   "en": ""
+   "en": "TAKEO IMAI"
   },
   {
    "id": "s22.3",
@@ -430,7 +430,7 @@
    "x": 9,
    "y": 10,
    "jp": "KIMOTO HITOSHI",
-   "en": ""
+   "en": "HITOSHI KIMOTO"
   },
   {
    "id": "s23.1",
@@ -438,7 +438,7 @@
    "x": 7,
    "y": 4,
    "jp": "EXECTIVE PRODUCER",
-   "en": ""
+   "en": "EXECUTIVE PRODUCER"
   },
   {
    "id": "s23.2",
@@ -446,7 +446,7 @@
    "x": 11,
    "y": 8,
    "jp": "KUDOU YUJI",
-   "en": ""
+   "en": "YUJI KUDOU"
   },
   {
    "id": "s24.1",
@@ -454,7 +454,7 @@
    "x": 9,
    "y": 4,
    "jp": "ADVERTISEMENT",
-   "en": ""
+   "en": "ADVERTISING"
   },
   {
    "id": "s24.2",
@@ -462,7 +462,7 @@
    "x": 10,
    "y": 8,
    "jp": "SATOU TOORU",
-   "en": ""
+   "en": "TOORU SATOU"
   },
   {
    "id": "s24.3",
@@ -470,7 +470,7 @@
    "x": 9,
    "y": 10,
    "jp": "MITANI HARUKI",
-   "en": ""
+   "en": "HARUKI MITANI"
   },
   {
    "id": "s25.1",
@@ -478,7 +478,7 @@
    "x": 9,
    "y": 4,
    "jp": "SPECIAL THANKS",
-   "en": ""
+   "en": "SPECIAL THANKS"
   },
   {
    "id": "s25.2",
@@ -486,7 +486,7 @@
    "x": 12,
    "y": 8,
    "jp": "MORISUKE",
-   "en": ""
+   "en": "MORISUKE"
   },
   {
    "id": "s26.1",
@@ -494,7 +494,7 @@
    "x": 9,
    "y": 4,
    "jp": "SPECIAL THANKS",
-   "en": ""
+   "en": "SPECIAL THANKS"
   },
   {
    "id": "s26.2",
@@ -502,7 +502,7 @@
    "x": 12,
    "y": 8,
    "jp": "© AMCCUS",
-   "en": ""
+   "en": "© AMCCUS"
   },
   {
    "id": "s27.1",
@@ -510,7 +510,7 @@
    "x": 9,
    "y": 4,
    "jp": "SPECIAL THANKS",
-   "en": ""
+   "en": "SPECIAL THANKS"
   },
   {
    "id": "s27.2",
@@ -518,7 +518,7 @@
    "x": 11,
    "y": 8,
    "jp": "© BIRTHDAY",
-   "en": ""
+   "en": "© BIRTHDAY"
   },
   {
    "id": "s28.1",
@@ -526,7 +526,7 @@
    "x": 9,
    "y": 4,
    "jp": "SPECIAL THANKS",
-   "en": ""
+   "en": "SPECIAL THANKS"
   },
   {
    "id": "s28.2",
@@ -534,7 +534,7 @@
    "x": 13,
    "y": 8,
    "jp": "© RED",
-   "en": ""
+   "en": "© RED"
   },
   {
    "id": "s29.1",
@@ -542,7 +542,7 @@
    "x": 4,
    "y": 4,
    "jp": "PRESENTED BY HUDSON SOFT",
-   "en": ""
+   "en": "PRESENTED BY HUDSON SOFT"
   }
  ]
 }

@@ -1,0 +1,485 @@
+{
+ "entries": [
+  {
+   "id": "title.same",
+   "row": 1,
+   "jp": "さめ",
+   "en": "SAME"
+  },
+  {
+   "id": "title.game",
+   "row": 1,
+   "jp": "がめ",
+   "en": "GAME"
+  },
+  {
+   "id": "title.logo",
+   "row": 1,
+   "jp": "鮫亀",
+   "en": "",
+   "kept": "D5: no official English logo exists; its boxes read SAME GAME"
+  },
+  {
+   "id": "menu.head",
+   "row": 2,
+   "jp": "モードをえらんでね",
+   "en": "Choose a Mode!"
+  },
+  {
+   "id": "menu.0",
+   "row": 2,
+   "jp": "さめがめ",
+   "en": "Same Game"
+  },
+  {
+   "id": "menu.1",
+   "row": 2,
+   "jp": "うらがめ",
+   "en": "Ura Game"
+  },
+  {
+   "id": "menu.2",
+   "row": 2,
+   "jp": "つめがめ",
+   "en": "Tsume Game"
+  },
+  {
+   "id": "menu.3",
+   "row": 2,
+   "jp": "ランキング",
+   "en": "Rankings"
+  },
+  {
+   "id": "menu.4",
+   "row": 2,
+   "jp": "オプション",
+   "en": "Options"
+  },
+  {
+   "id": "option.head",
+   "row": 3,
+   "jp": "サウンドをえらんでね",
+   "en": "Choose Sound!"
+  },
+  {
+   "id": "option.stereo",
+   "row": 3,
+   "jp": "ステレオ",
+   "en": "Stereo"
+  },
+  {
+   "id": "option.mono",
+   "row": 3,
+   "jp": "モノラル",
+   "en": "Mono"
+  },
+  {
+   "id": "level.head",
+   "row": 4,
+   "jp": "レベルをえらんでね",
+   "en": "Choose a Level!"
+  },
+  {
+   "id": "level.0",
+   "row": 5,
+   "jp": "かんたん",
+   "en": "Easy"
+  },
+  {
+   "id": "level.1",
+   "row": 5,
+   "jp": "ふつう",
+   "en": "Normal"
+  },
+  {
+   "id": "level.2",
+   "row": 5,
+   "jp": "むずかしい",
+   "en": "Hard"
+  },
+  {
+   "id": "level.3",
+   "row": 5,
+   "jp": "マニアック",
+   "en": "Maniac"
+  },
+  {
+   "id": "piece.head",
+   "row": 6,
+   "jp": "こまをえらんでね",
+   "en": "Choose Pieces!"
+  },
+  {
+   "id": "piece.loose",
+   "row": 6,
+   "jp": "ばらばらこま",
+   "en": "Loose Pieces"
+  },
+  {
+   "id": "piece.joined",
+   "row": 6,
+   "jp": "くっつきこま",
+   "en": "Joined Pieces"
+  },
+  {
+   "id": "end.none",
+   "row": 7,
+   "jp": "もうとれません",
+   "en": "No More Moves!"
+  },
+  {
+   "id": "end.perfect",
+   "row": 8,
+   "jp": "パーフェクト",
+   "en": "PERFECT!"
+  },
+  {
+   "id": "rank.head.0",
+   "row": 9,
+   "jp": "かんたんさめがめランキング",
+   "en": "Easy Same Game Rankings"
+  },
+  {
+   "id": "rank.head.1",
+   "row": 9,
+   "jp": "ふつうさめがめランキング",
+   "en": "Normal Same Game Rankings"
+  },
+  {
+   "id": "rank.head.2",
+   "row": 9,
+   "jp": "むずかしいさめがめランキング",
+   "en": "Hard Same Game Rankings"
+  },
+  {
+   "id": "rank.head.3",
+   "row": 9,
+   "jp": "マニアックさめがめランキング",
+   "en": "Maniac Same Game Rankings"
+  },
+  {
+   "id": "name.head",
+   "row": 9,
+   "jp": "おめでとう",
+   "en": "Congratulations!"
+  },
+  {
+   "id": "rank.place",
+   "row": 10,
+   "jp": "1ばん 2ばん 3ばん 4ばん 5ばん",
+   "en": "1st 2nd 3rd 4th 5th"
+  },
+  {
+   "id": "name.keys",
+   "row": 11,
+   "jp": "あいうえお...終",
+   "en": "ABC...END"
+  },
+  {
+   "id": "rank.score",
+   "row": 12,
+   "jp": "とくてん",
+   "en": "Score"
+  },
+  {
+   "id": "rank.left",
+   "row": 12,
+   "jp": "のこりこま",
+   "en": "Pieces Left"
+  },
+  {
+   "id": "rank.password",
+   "row": 12,
+   "jp": "今回のパスワード",
+   "en": "Your Password"
+  },
+  {
+   "id": "ura.who",
+   "row": 13,
+   "jp": "えらんでね",
+   "en": "Choose Players!"
+  },
+  {
+   "id": "ura.rules",
+   "row": 13,
+   "jp": "ルールをきめてね",
+   "en": "Set the Rules!"
+  },
+  {
+   "id": "ura.wins",
+   "row": 13,
+   "jp": "勝戦回数",
+   "en": "First to"
+  },
+  {
+   "id": "ura.time",
+   "row": 13,
+   "jp": "タイム",
+   "en": "Timer"
+  },
+  {
+   "id": "ura.time.0",
+   "row": 13,
+   "jp": "おそい",
+   "en": "Slow"
+  },
+  {
+   "id": "ura.time.1",
+   "row": 13,
+   "jp": "ふつう",
+   "en": "Normal"
+  },
+  {
+   "id": "ura.time.2",
+   "row": 13,
+   "jp": "はやい",
+   "en": "Fast"
+  },
+  {
+   "id": "ura.time.3",
+   "row": 13,
+   "jp": "OFF",
+   "en": "Off"
+  },
+  {
+   "id": "ura.com.0",
+   "row": 14,
+   "jp": "よわい",
+   "en": "Weak"
+  },
+  {
+   "id": "ura.com.1",
+   "row": 14,
+   "jp": "ふつう",
+   "en": "Normal"
+  },
+  {
+   "id": "ura.com.2",
+   "row": 14,
+   "jp": "つよい",
+   "en": "Strong"
+  },
+  {
+   "id": "pause.again",
+   "row": 15,
+   "jp": "もういちど",
+   "en": "Retry"
+  },
+  {
+   "id": "pause.next",
+   "row": 15,
+   "jp": "つぎのめん",
+   "en": "Next Board"
+  },
+  {
+   "id": "pause.quit",
+   "row": 15,
+   "jp": "もうやめる",
+   "en": "Quit"
+  },
+  {
+   "id": "pause.password",
+   "row": 15,
+   "jp": "パスワード",
+   "en": "Password"
+  },
+  {
+   "id": "again.head",
+   "row": 16,
+   "jp": "えらんでね",
+   "en": "Choose One!"
+  },
+  {
+   "id": "again.0",
+   "row": 16,
+   "jp": "つづける",
+   "en": "Continue"
+  },
+  {
+   "id": "again.1",
+   "row": 16,
+   "jp": "やめる",
+   "en": "Quit"
+  },
+  {
+   "id": "puzzle.head",
+   "row": 17,
+   "jp": "えらんでね",
+   "en": "Choose One!"
+  },
+  {
+   "id": "puzzle.0",
+   "row": 17,
+   "jp": "はじめから",
+   "en": "New Game"
+  },
+  {
+   "id": "puzzle.1",
+   "row": 17,
+   "jp": "ロード",
+   "en": "Load"
+  },
+  {
+   "id": "puzzle.2",
+   "row": 17,
+   "jp": "パスワード",
+   "en": "Password"
+  },
+  {
+   "id": "puzzle.3",
+   "row": 17,
+   "jp": "くみたて",
+   "en": "Editor"
+  },
+  {
+   "id": "select.head",
+   "row": 18,
+   "jp": "もんだいをえらんでね",
+   "en": "Choose a Puzzle!"
+  },
+  {
+   "id": "select.puzzle",
+   "row": 18,
+   "jp": "もんだい",
+   "en": "Puzzle"
+  },
+  {
+   "id": "password.head",
+   "row": 19,
+   "jp": "パスワード",
+   "en": "Password"
+  },
+  {
+   "id": "board.puzzle",
+   "row": 20,
+   "jp": "問題",
+   "en": "Puzzle"
+  },
+  {
+   "id": "board.left",
+   "row": 20,
+   "jp": "のこり",
+   "en": "Left"
+  },
+  {
+   "id": "board.link",
+   "row": 20,
+   "jp": "つなぎ",
+   "en": "Link"
+  },
+  {
+   "id": "board.score",
+   "row": 20,
+   "jp": "すこあ〜",
+   "en": "Score"
+  },
+  {
+   "id": "card.10",
+   "row": 21,
+   "jp": "10問正解",
+   "en": "10 Solved!"
+  },
+  {
+   "id": "card.20",
+   "row": 21,
+   "jp": "20問正解",
+   "en": "20 Solved!"
+  },
+  {
+   "id": "card.30",
+   "row": 21,
+   "jp": "30問正解",
+   "en": "30 Solved!"
+  },
+  {
+   "id": "card.40",
+   "row": 21,
+   "jp": "40問正解",
+   "en": "40 Solved!"
+  },
+  {
+   "id": "card.perfect",
+   "row": 22,
+   "jp": "パーフェクト",
+   "en": "PERFECT!"
+  },
+  {
+   "id": "pause.code",
+   "row": 23,
+   "jp": "パスワード",
+   "en": "Password"
+  },
+  {
+   "id": "err.rom",
+   "row": 24,
+   "jp": "ROMパックがセットされていません。\nスーパーファミコンの電源を切り、\nセット後に再度電源を入れてください。",
+   "en": "No ROM pack is inserted.\nTurn off the Super Famicom, insert\nthe pack, then turn the power back on."
+  },
+  {
+   "id": "err.controller",
+   "row": 25,
+   "jp": "コントローラーの接続が異常です。",
+   "en": "The controllers are not\nconnected correctly."
+  },
+  {
+   "id": "err.memory",
+   "row": 26,
+   "jp": "メモリーパックがセットされていません。\nスーパーファミコンの電源を切り、\nセット後に再度電源を入れてください。",
+   "en": "No memory pack is inserted.\nTurn off the Super Famicom, insert\nthe pack, then turn the power back on."
+  },
+  {
+   "id": "wall.same",
+   "row": 27,
+   "jp": "鮫",
+   "en": "SA\nME"
+  },
+  {
+   "id": "wall.game",
+   "row": 27,
+   "jp": "亀",
+   "en": "GA\nME"
+  },
+  {
+   "id": "wall.u",
+   "row": 28,
+   "jp": "う",
+   "en": "U"
+  },
+  {
+   "id": "wall.ra",
+   "row": 28,
+   "jp": "ら",
+   "en": "RA"
+  },
+  {
+   "id": "wall.ga",
+   "row": 28,
+   "jp": "が",
+   "en": "GA"
+  },
+  {
+   "id": "wall.me",
+   "row": 28,
+   "jp": "め",
+   "en": "ME"
+  },
+  {
+   "id": "wall.tsu",
+   "row": 29,
+   "jp": "つ",
+   "en": "TSU"
+  },
+  {
+   "id": "wall.ga2",
+   "row": 29,
+   "jp": "が",
+   "en": "GA"
+  },
+  {
+   "id": "wall.me2",
+   "row": 29,
+   "jp": "め",
+   "en": "ME"
+  }
+ ]
+}

@@ -5,350 +5,350 @@
    "ptr": "37A3E",
    "box": "goal",
    "jp": "ぜんぶの こまを{nl}けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the pieces!{stay}{nl}"
   },
   {
    "id": "0.01",
    "ptr": "37A40",
    "box": "goal",
    "jp": "あかの こまを{nl}ぜんぶ けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the red{nl}pieces!{stay}{nl}"
   },
   {
    "id": "0.02",
    "ptr": "37A42",
    "box": "goal",
    "jp": "あおの こまを{nl}ぜんぶ けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the blue{nl}pieces!{stay}{nl}"
   },
   {
    "id": "0.03",
    "ptr": "37A44",
    "box": "goal",
    "jp": "きいろの こまを{nl}ぜんぶ けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the yellow{nl}pieces!{stay}{nl}"
   },
   {
    "id": "0.04",
    "ptr": "37A46",
    "box": "goal",
    "jp": "みどりの こまを{nl}ぜんぶ けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the green{nl}pieces!{stay}{nl}"
   },
   {
    "id": "0.05",
    "ptr": "37A48",
    "box": "goal",
    "jp": "しろの こまを{nl}ぜんぶ けしてね{stay}{nl}",
-   "en": ""
+   "en": "Clear all{nl}the white{nl}pieces!{stay}{nl}"
   },
   {
    "id": "0.06",
    "ptr": "37A4A",
    "box": "goal",
    "jp": "あかの こまを{nl}{num2}こ つなげてね{stay}{nl}",
-   "en": ""
+   "en": "Link {num2}{nl}red pieces!{stay}{nl}"
   },
   {
    "id": "0.07",
    "ptr": "37A4C",
    "box": "goal",
    "jp": "あおの こまを{nl}{num2}こ つなげてね{stay}{nl}",
-   "en": ""
+   "en": "Link {num2}{nl}blue pieces!{stay}{nl}"
   },
   {
    "id": "0.08",
    "ptr": "37A4E",
    "box": "goal",
    "jp": "きいろの こまを{nl}{num2}こ つなげてね{stay}{nl}",
-   "en": ""
+   "en": "Link {num2}{nl}yellow pieces!{stay}{nl}"
   },
   {
    "id": "0.09",
    "ptr": "37A50",
    "box": "goal",
    "jp": "みどりの こまを{nl}{num2}こ つなげてね{stay}{nl}",
-   "en": ""
+   "en": "Link {num2}{nl}green pieces!{stay}{nl}"
   },
   {
    "id": "0.10",
    "ptr": "37A52",
    "box": "goal",
    "jp": "しろの こまを{nl}{num2}こ つなげてね{stay}{nl}",
-   "en": ""
+   "en": "Link {num2}{nl}white pieces!{stay}{nl}"
   },
   {
    "id": "0.11",
    "ptr": "37A54",
    "box": "goal",
    "jp": "もくひょう{nl}{num5}てん！！{stay}{nl}",
-   "en": ""
+   "en": "Goal:{nl}{num5}{nl}points!!{stay}{nl}"
   },
   {
    "id": "0.12",
    "ptr": "37A56",
    "box": "puzzle",
    "jp": "やったあ！{stay}{nl}",
-   "en": ""
+   "en": "Hooray!{stay}{nl}"
   },
   {
    "id": "0.13",
    "ptr": "37A58",
    "box": "puzzle",
    "jp": "いいわよ！{nl}そのちょうし！{stay}{nl}",
-   "en": ""
+   "en": "Good going!{nl}Keep it up!{stay}{nl}"
   },
   {
    "id": "0.14",
    "ptr": "37A5A",
    "box": "puzzle",
    "jp": "まだまだ{nl}みちのりは{nl}ながいわよ{stay}{nl}",
-   "en": ""
+   "en": "You've still{nl}got a long{nl}way to go!{stay}{nl}"
   },
   {
    "id": "0.15",
    "ptr": "37A5C",
    "box": "puzzle",
    "jp": "・・さっ{nl}これからが{nl}ほんばんよ{stay}{nl}",
-   "en": ""
+   "en": "...Okay!{nl}Now it gets{nl}serious!{stay}{nl}"
   },
   {
    "id": "0.16",
    "ptr": "37A5E",
    "box": "puzzle",
    "jp": "う〜ん{nl}なかなか{stay}{nl}",
-   "en": ""
+   "en": "Hmm...{nl}Not bad!{stay}{nl}"
   },
   {
    "id": "0.17",
    "ptr": "37A60",
    "box": "puzzle",
    "jp": "あと 10もん{nl}がんばって！{stay}{nl}",
-   "en": ""
+   "en": "10 puzzles{nl}to go!{nl}Hang in there!{stay}{nl}"
   },
   {
    "id": "0.18",
    "ptr": "37A62",
    "box": "puzzle",
    "jp": "いよいよ{nl}つぎで さいご！{stay}{nl}",
-   "en": ""
+   "en": "Here we go!{nl}The next one{nl}is the last!{stay}{nl}"
   },
   {
    "id": "0.19",
    "ptr": "37A64",
    "box": "puzzle",
    "jp": "できた〜！！{stay}{nl}",
-   "en": ""
+   "en": "Yaaay!{nl}You did it!!{stay}{nl}"
   },
   {
    "id": "0.20",
    "ptr": "37A66",
    "box": "puzzle",
    "jp": "もう{nl}キライ！{stay}{nl}",
-   "en": ""
+   "en": "Hmph!{nl}I hate you!{stay}{nl}"
   },
   {
    "id": "0.21",
    "ptr": "37A68",
    "box": "never_shown",
    "jp": "{instant}だい{pal4}{num2}{pal0}もん{stay}{nl}",
-   "en": ""
+   "en": "{instant}Puzzle {pal4}{num2}{pal0}{stay}{nl}"
   },
   {
    "id": "0.22",
    "ptr": "37A6A",
    "box": "never_shown",
    "jp": "えらんでください！{instant}{nl}{item} はじめから{nl}{item} つづき{menu}{stay}{nl}",
-   "en": ""
+   "en": "Choose one!{instant}{nl}{item} New Game{nl}{item} Continue{menu}{stay}{nl}"
   },
   {
    "id": "0.23",
    "ptr": "37A6C",
    "box": "puzzle",
    "jp": "ようこそ{nl}じっくりあそべる{nl}つめがめ{cheer}で〜す{nl}",
-   "en": ""
+   "en": "Welcome!{nl}Play at your{nl}own pace in{nl}Tsume Game{cheer}!{nl}"
   },
   {
    "id": "0.24",
    "ptr": "37A6E",
    "box": "puzzle",
    "jp": "ぜんぶで{nl}50もんの{nl}もんだいを{nl}だします{nl}",
-   "en": ""
+   "en": "I've got{nl}50 puzzles{nl}for you!{nl}"
   },
   {
    "id": "0.25",
    "ptr": "37A70",
    "box": "puzzle",
    "jp": "がんばって{nl}といて{cheer}ね〜{nl}",
-   "en": ""
+   "en": "Good luck!{nl}Solve them{nl}all{cheer}, okay?{nl}"
   },
   {
    "id": "0.26",
    "ptr": "37A72",
    "box": "never_shown",
    "jp": "{instant}でーた1に セーブしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Saved to{nl}Data 1.{stay}{nl}"
   },
   {
    "id": "0.27",
    "ptr": "37A74",
    "box": "never_shown",
    "jp": "{instant}でーた2に セーブしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Saved to{nl}Data 2.{stay}{nl}"
   },
   {
    "id": "0.28",
    "ptr": "37A76",
    "box": "never_shown",
    "jp": "{instant}でーた3に セーブしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Saved to{nl}Data 3.{stay}{nl}"
   },
   {
    "id": "0.29",
    "ptr": "37A78",
    "box": "never_shown",
    "jp": "{instant}でーた1を ロードしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Loaded{nl}Data 1.{stay}{nl}"
   },
   {
    "id": "0.30",
    "ptr": "37A7A",
    "box": "never_shown",
    "jp": "{instant}でーた2を ロードしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Loaded{nl}Data 2.{stay}{nl}"
   },
   {
    "id": "0.31",
    "ptr": "37A7C",
    "box": "never_shown",
    "jp": "{instant}でーた3を ロードしました{stay}{nl}",
-   "en": ""
+   "en": "{instant}Loaded{nl}Data 3.{stay}{nl}"
   },
   {
    "id": "1.00",
    "ptr": "3788A",
    "box": "editor",
    "jp": "{instant}クリアじょうけん{nl}{item} なくする{nl}{item} つなげる{nl}{item} てんすう{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Set Goal{nl}{item} Clear{nl}{item} Link{nl}{item} Score{menu}{stay}{nl}"
   },
   {
    "id": "1.01",
    "ptr": "3788C",
    "box": "editor",
    "jp": "{instant}なくする こまは？{nl}{item} ぜんぶ{nl}{item} あか{nl}{item} あお{nl}{item} きいろ{nl}{item} みどり{nl}{item} しろ{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Clear which?{nl}{item} All{nl}{item} Red{nl}{item} Blue{nl}{item} Yellow{nl}{item} Green{nl}{item} White{menu}{stay}{nl}"
   },
   {
    "id": "1.02",
    "ptr": "3788E",
    "box": "editor",
    "jp": "{instant}つなげる こまは？{nl}{item} あか{nl}{item} あお{nl}{item} きいろ{nl}{item} みどり{nl}{item} しろ{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Link which?{nl}{item} Red{nl}{item} Blue{nl}{item} Yellow{nl}{item} Green{nl}{item} White{menu}{stay}{nl}"
   },
   {
    "id": "1.03",
    "ptr": "37890",
    "box": "editor",
    "jp": "{instant}いくつ{nl}つなげますか？{stay}{nl}",
-   "en": ""
+   "en": "{instant}Link{nl}how many?{stay}{nl}"
   },
   {
    "id": "1.04",
    "ptr": "37892",
    "box": "editor",
    "jp": "{instant}なんてんに{nl}しますか？{stay}{nl}",
-   "en": ""
+   "en": "{instant}How many{nl}points?{stay}{nl}"
   },
   {
    "id": "1.05",
    "ptr": "37894",
    "box": "editor",
    "jp": "{instant}ロードしますか？{nl}{item} ロード{nl}{item} はじめから{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Load puzzle?{nl}{item} Load{nl}{item} New{menu}{stay}{nl}"
   },
   {
    "id": "1.06",
    "ptr": "37896",
    "box": "editor",
    "jp": "{instant}データがすべて{nl}なくなります{nl}よろしいですか？{nl}{item} はい{nl}{item} いいえ{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}All your data{nl}will be lost.{nl}Is that okay?{nl}{item} Yes{nl}{item} No{menu}{stay}{nl}"
   },
   {
    "id": "1.07",
    "ptr": "37898",
    "box": "editor",
    "jp": "{instant}どうしますか？{nl}{item} つづける{nl}{item} じょうけん{nl}{item} テストプレイ{nl}{item} やめる{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}What next?{nl}{item} Continue{nl}{item} Set Goal{nl}{item} Test Play{nl}{item} Quit{menu}{stay}{nl}"
   },
   {
    "id": "1.08",
    "ptr": "3789A",
    "box": "never_shown",
    "jp": "ロードしました{nl}",
-   "en": ""
+   "en": "Loaded.{nl}"
   },
   {
    "id": "1.09",
    "ptr": "3789C",
    "box": "never_shown",
    "jp": "データがありません{nl}",
-   "en": ""
+   "en": "No data.{nl}"
   },
   {
    "id": "1.10",
    "ptr": "3789E",
    "box": "editor",
    "jp": "セーブしました{nl}",
-   "en": ""
+   "en": "Saved.{nl}"
   },
   {
    "id": "1.11",
    "ptr": "378A0",
    "box": "editor",
    "jp": "{instant}ステージを{nl}えらんでください{stay}{nl}",
-   "en": ""
+   "en": "{instant}Choose{nl}a stage.{stay}{nl}"
   },
   {
    "id": "1.12",
    "ptr": "378A2",
    "box": "editor",
    "jp": "{instant}セーブしますか？{nl}{item} セーブ{nl}{item} つづける{nl}{item} やめる{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Save?{nl}{item} Save{nl}{item} Continue{nl}{item} Quit{menu}{stay}{nl}"
   },
   {
    "id": "1.13",
    "ptr": "378A4",
    "box": "editor",
    "jp": "{instant}えらんでください{nl}{item} あそぶ{nl}{item} つくる{nl}{item} やめる{menu}{stay}{nl}",
-   "en": ""
+   "en": "{instant}Choose one.{nl}{item} Play{nl}{item} Create{nl}{item} Quit{menu}{stay}{nl}"
   },
   {
    "id": "2.00",
    "ptr": "37800",
    "box": "demo",
    "jp": "{instant}これは さめがめの デモで〜す！！{stay}{nl}",
-   "en": ""
+   "en": "{instant}Hi there! This is the Same Game demo!!{stay}{nl}"
   },
   {
    "id": "2.01",
    "ptr": "37802",
    "box": "demo",
    "jp": "{instant}ねえねえ いつまでみてるのよ〜 はやくあそんでよ〜！！{stay}{nl}",
-   "en": ""
+   "en": "{instant}Heeey, gonna watch all day? Come play!!{stay}{nl}"
   },
   {
    "id": "2.02",
    "ptr": "37804",
    "box": "demo",
    "jp": "{instant}パズルゲームの きたいのしんせい さめがめで〜す！！{stay}{nl}",
-   "en": ""
+   "en": "{instant}Ta-da! Puzzle games' new star: Same Game!!{stay}{nl}"
   },
   {
    "id": "2.03",
    "ptr": "37806",
    "box": "demo",
    "jp": "{instant}ひとりでさめがめ みんなでさめがめ じっくりさめがめ！！{stay}{nl}",
-   "en": ""
+   "en": "{instant}Play it solo! Play it together! Play it slow!!{stay}{nl}"
   }
  ]
 }

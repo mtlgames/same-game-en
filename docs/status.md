@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate (not started). Last build: English message engine, every message still a marker, graphics as in
-  the original (2026-12-23); boots, and all 64 scenes work.
+- **Phase:** 7. Insert, fit, check (not started). Last build (2026-12-23): everything in English, boots, all 64 scenes
+  work.
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -28,15 +28,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 5, engine and marker build (2026-12-23): messages use a proportional font of our own (D10; `text.md`, English
     engine). `tools/marker_check.py` is the check: marker and torture builds match the font tables pixel by pixel in VRAM,
     and all six text groups have a measured box (`docs/boxes.tsv`). Until a message has `en`, the build shows its marker.
-- **Next:** phase 6, translate:
-  - messages.json: fill `en` with the control codes of `jp` ({stay}, {menu}, {cheer}, ... stay in place, line breaks are
-    free); `tools/layout.py` has the limits, and the lint for `tools/check.py` can be `layout.problems` over
-    `gametext.message`. Set up `tools/batches.py` (the phase's check) or fit it to the JSON files;
-  - staff.json: already capitals and romaji; Western name order (D1), "EXECTIVE";
-  - graphics: the 29 rows of `docs/re/graphics.md`. Rows 9-11 go with the ranking names: draw the alphabet of
-    `tbl/cells_en.tbl` (D11), then the keyboard table and its map, then `en` in ranking.json. Until the cells are drawn,
-    an `en` there would show kana;
-  - build.py has no graphics import yet: redrawn blocks go into `blocks` between `rebuild.unpack` and `rebuild.pack`.
+  - Phase 6, translate (2026-12-23): all 238 entries of `script/` (50 messages, 68 staff lines, 40 ranking names, 80 pieces
+    of graphics text) in English, all 29 survey rows redrawn; check `tools/translate_check.py` (lint, graphics tests, story
+    pass, text review for exactly this text: any script edit needs a new round, `docs/review.md`). Only the two title kanji
+    stay (D5, D13). Seen in the emulator: all 64 scenes, all 50 strings, typing a name, the staff roll.
+- **Next:** phase 7, insert, fit, check. The build already imports everything, so what is left is small:
+  - one open note in `docs/polish.md`; after a script edit run `tools/review.py text` and `story` again;
+  - `romdiff.py` with the allowed ranges (docs/re/map.md: blocks, free space, frames 062F0-07000, the patched code bytes
+    in `gfx.py`) as part of `tools/check.py`, then set the phase's check in status.json.
+- **For phase 8:** a typed name was seen in its box, not yet in the saved ranking (the warp starts with a score of its own):
+  play a short game with a ranking score (`tools/routes/ranking.txt`), then look at the table after a reset.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Put many shots or probes into one run (`tour.py` does), start runs in the background, and never wrap `emu.py` in
   `timeout`: the wait counts, and the run dies before it starts.

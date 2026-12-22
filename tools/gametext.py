@@ -148,9 +148,10 @@ def encode_staff(entry, lang="en"):
     s, _ = text(entry, lang)
     if not STAFF_TEXT.fullmatch(s):
         raise TextError(f"{entry['id']}: the staff roll font has only A-Z, 0-9, space and ©: {s!r}")
-    if entry["x"] + len(s) > 32:
+    x = max(entry["x"] + (len(entry["jp"]) - len(s)) // 2, 0)  # stays centred when the English is longer or shorter
+    if x + len(s) > 32:
         raise TextError(f"{entry['id']}: past the right edge of the screen: {s!r}")
-    return bytes((entry["color"], entry["x"], entry["y"])) + s.replace("©", "@").encode("ascii") + b"\0"
+    return bytes((entry["color"], x, entry["y"])) + s.replace("©", "@").encode("ascii") + b"\0"
 
 
 def encode_ranking(entry, lang="en"):
@@ -236,6 +237,19 @@ def dump(d):
         print(f"{path.relative_to(ROOT)}: {len(entries)} entries")
 
 
+def fill(path):
+    """Set `en` from a TSV of `id<TAB>English` lines (ids of any script file; the rest of the entry stays)."""
+    rows = dict(x.split("\t") for x in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if x.strip())
+    for name in SOURCES:
+        entries = load(name)
+        for e in entries:
+            e["en"] = rows.pop(e["id"], e["en"])
+        (SCRIPT / f"{name}.json").write_text(json.dumps({"entries": entries}, ensure_ascii=False, indent=1) + "\n",
+                                             encoding="utf-8", newline="\n")
+    if rows:
+        raise SystemExit(f"no such ids: {', '.join(rows)}")
+
+
 def stray(d):
     """Runs outside the text areas that read as ASCII or Shift-JIS text and are not in NOT_TEXT."""
     found, _ = blocks.inventory(d)
@@ -284,8 +298,12 @@ def problems(d, script=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", nargs="?", choices=["check", "dump"], default="check")
+    ap.add_argument("command", nargs="?", choices=["check", "dump", "fill"], default="check")
+    ap.add_argument("tsv", nargs="?", help="fill: lines of id<TAB>English")
     a = ap.parse_args()
+    if a.command == "fill":
+        fill(a.tsv)
+        return 0
     d = blocks.ROM.read_bytes()
     if a.command == "dump":
         dump(d)

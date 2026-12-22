@@ -40,3 +40,14 @@
 - platform-snes.md (Assemblers): asar 1.91 warns that `warnpc` and `math pri` are deprecated: write `assert pc() <= $xxxxxx` and start the patch with `asar 1.90`.
 - pipeline.md (Marker build): dump the text layer from VRAM (tilemap + glyph slots) for every string and compare it with the font tables, ink and shadow: 100 strings checked pixel by pixel, no eyes needed, and the lint and the engine cannot disagree.
 - emulator-qa.md (Hooks): when looking for free RAM with a write hook, log each PC once per 16 bytes and skip the boot clear. Logging only the first write shows nothing but the clear.
+- graphics.md (Edit and re-import): give every shared tile block a private copy per screen (one more resource record) and
+  an allocator that hands out only tiles no map or sprite frame still shows. It refused every overwrite that would have
+  spoiled another screen, on 29 rows.
+- graphics.md (Edit and re-import): an 8bpp title used all 768 tiles; the room came from exact doubles (4) and one pair
+  that differed in two pixels of shade. List equal and nearly equal tiles before cutting a design.
+- graphics.md (Survey): a value list in code can have more entries than the screens show: the うらがめ timer has a fourth
+  value OFF that the survey of shots had missed. Read the table, not only the screen.
+- translation.md (batches.py): names split over several list rows ("Easy / Same / Game") fail a per-row glossary check;
+  exempt those entries. `--selftest` stops working once the ADAPTER is fitted, so it was dropped.
+- emulator-qa.md (Debug tool): a warp script that stops its run when the scene settles ignores `--route`; save a state
+  with `--state-out` there and go on from it with the same build.

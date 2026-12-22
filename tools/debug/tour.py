@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--out", default="work/qa/tour")
     ap.add_argument("--jobs", type=int, default=5)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--dump", action="store_true", help="also OUT/<scene>.vram.bin, .pal.bin, .oam.bin, .ppu.txt")
     a = ap.parse_args()
     rows = scenes()
     if a.list:
@@ -67,7 +68,8 @@ def main():
         shutil.rmtree(d, ignore_errors=True)  # a run dir of this script: shots of an older build must not count
         t = time.time()
         r = subprocess.run(PY + [f"{SKILL}/scripts/emu.py", a.rom, "--out", str(d), "--script", "tools/debug/warp.lua",
-                                 "--var", f"MULTI='{','.join(x[0] for x in part)}'", "--frames", "999999"],
+                                 "--var", f"MULTI='{','.join(x[0] for x in part)}'", "--frames", "999999",
+                                 *(["--var", "DUMP=1"] if a.dump else [])],
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         log = (d / "log.txt").read_text(encoding="utf-8") if (d / "log.txt").exists() else ""
         got = {ln.split()[1]: ln for ln in log.splitlines() if ln.startswith("MULTI ")}
@@ -80,6 +82,8 @@ def main():
                 miss.append(ln[6:])
             if (d / f"{name}.png").exists():
                 shutil.copy(d / f"{name}.png", out / f"{name}.png")
+            for f in d.glob(f"{name}.*.*") if a.dump else ():
+                shutil.copy(f, out / f.name)
         print(f"job {i}: {len(part)} scenes, {time.time() - t:.0f} s", flush=True)
         return miss
 

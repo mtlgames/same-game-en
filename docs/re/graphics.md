@@ -41,7 +41,16 @@ warps of the debug tool: `python -X utf8 tools/debug/tour.py <scene>` (`modes.md
 | 28 | うらがめ wallpaper | うらがめ among URA GAME | 5053A | maps 50151 55E16 5A972 4EC7F 51BDF | `ura_who` `ura_draw` `ura_1p_win` |
 | 29 | つめがめ wallpaper | つめがめ among TSUME GAME | 5BAC5 | maps 5CD93 5DCFE 5E144 60D3B | `pz_menu` `pz_card_10` |
 
-Things that shape the plan:
+**State (phase 6, 2026-12-23): all 29 rows are redrawn.** Texts: `script/graphics.json` (by row); drawing: `tools/gfx.py`
+(one function per screen), importer `tools/art.py`, lettering `tools/letters.py` and `font/`; `tests/test_gfx.py` fails if
+a row has no English or a text isn't drawn. Kept Japanese: only the two kanji 鮫亀 of row 1 (D5); the red boxes beside
+them read SAME / GAME. `tools/ppu.py` cuts single layers out of a `tour.py --dump`.
+
+Found while drawing: the timer of row 13 has a fourth value, OFF (values at 0x51FD2, tables `$81:D6FB` / `$81:D750`). The
+wallpaper patterns repeat every 88x32 px (27: no shift, 28: 64 px to the right every 32 rows) and 96x32 px (29). The menu
+cursor's x is at 0x2A738.
+
+Things that shaped the plan:
 - **The lettering is a kana set of 16x16 cells shared by several screens** (6FD28 serves rows 2, 3, 4, 13). English
   needs new tile sets per screen, or a shared 8x16 Latin alphabet in the same style, which would fit better: 2 letters
   per cell.

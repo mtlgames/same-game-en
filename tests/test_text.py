@@ -79,7 +79,7 @@ def test_english_name_is_padded_to_four_cells(rom, script):
 
 
 @pytest.mark.parametrize("name, field, value", [
-    ("staff", "en", "Lowercase"), ("staff", "en", "X" * 30), ("ranking", "jp", "あいうえお")])
+    ("staff", "en", "Lowercase"), ("staff", "en", "X" * 33), ("ranking", "en", "Fiver")])
 def test_text_the_game_cannot_draw_is_refused(script, name, field, value):
     entry = {**script[name][0], field: value}
     with pytest.raises(gametext.TextError):

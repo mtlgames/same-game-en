@@ -111,7 +111,9 @@ use `$81:B9B6`, which restores the panel's rows 3-20.
 - **Name-entry keyboard** - verified (code): `$82:A8B5`, 6 rows of 11 cell numbers (0 = no key, 32/33 = ゛゜, 38 = 終);
   `$82:ACB0` adds the row's start (`$82:A86D`, row `$08FA`) and the column (`$08F9`). `$82:ACE4` puts the cell in
   `$7F:6B25` + `$08FB` (4 at most). The ゛ key turns a cell into the one at `$82:A8F7` + cell, ゜ at `$82:A949` + cell
-  (`$82:AD09`). The map 4CFB6 draws the same grid, so change both.
+  (`$82:AD09`). The map 4CFB6 draws the same grid, so change both. `$82:A873` says which keys the cursor may land on:
+  0 = a key, 1 = skip one, 2 = the gap between the halves. English layout: `gfx.KEYS`; the space key types cell 00, the
+  sign on it is cell 31 (`tbl/cells_en.tbl`). Verified by typing in the emulator.
 - **Signatures, not text - never translate:** 0xAC4A `SameGame UraGame TsumeGame Data` (verified: `$80:AC29` compares
   its first 16 bytes with a memory pack). Guesses from their wording and place, leave them alone too: 0xABF7
   `さめがめＲＯＭ！` and 0xAC07 `さめがめデータ！SAME GAME DATA` (Shift-JIS), 0x1AE03 `tsumegame stage data   Ver 0.00`,

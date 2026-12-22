@@ -22,7 +22,7 @@ address & 0x3FFFFF.
 ## Free-space candidates (runs of 0xFF; filled with noise except 3EB70-3F000 and the end of 37CDF-3C000: 64 scenes unchanged)
 
 062EF-08000, 0EB05-0FFA0, 10000-18000, 1F59A-28000, 2E02E-37800, 37CDF-3C000, 3EB70-3F000 (0x00), 3F058-40000,
-731B0-80000, 9E1A3-A0000, F6A60-100000. In use by the build: 1F5A0-1FA00 (engine patch), 2E030-2E400 (longer staff roll pages). About 200 KiB, so no expansion should be needed. The lower half of each bank is
+731B0-80000, 9E1A3-A0000, F6A60-100000. In use by the build: 1F5A0-1FA00 (engine patch), 2E030-2E400 (longer staff roll pages), 062F0-07000 (sprite frames). About 200 KiB, so no expansion should be needed. The lower half of each bank is
 only reachable as `$C0-$CF:0000-7FFF`.
 
 Free RAM: `$7E:1D40-1FBF`, cleared at boot, then never written in any of the 64 scenes (write hooks) nor named in the
@@ -67,7 +67,13 @@ Slots `$E0-$EE` are scanned for memory packs with extra themes, which use the sa
 ## Sprite frames - verified by rendering (`tools/frames.py`)
 
 - Frame table: 16-bit pointers (bank `$C0`) to `[count][flag]` + count x `[attr][x][y][tile]`; x, y signed. attr is
-  OAM-like (vhoopppN), but bit 3 = 16x16 sprite (clear = 8x8). `flag` (0, 1 or 2) is unexplained.
+  OAM-like (vhoopppN), but bit 3 = 16x16 sprite (clear = 8x8). Bits as the game reads them: C0 flips, 20 y negative,
+  10 x negative, 08 16x16, 06 added to the palette, 01 tile page. `flag` (0, 1 or 2) works as a palette offset
+  (verified by redrawn frames).
+- New frames of the English build go to 062F0-07000 (`tools/art.py`, FRAMES), or over the old frame when only one
+  pointer names it. Identical frames are stored once.
+- Pause window: table 0x1621; frames 0-5 the three-line sets, 6-9 two lines, 10-15 with パスワード, 16 the password label
+  of 65D75, 17-26 its digits. Block 52056 loads at sprite tile 0x60, room for 40 tiles.
 - Animation: `[duration][frame]` pairs; `00 xx` ends or loops.
 - Lettering drawn as sprites can be laid out again by editing the frame, as long as its size fits or it is moved.
 
