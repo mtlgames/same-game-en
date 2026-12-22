@@ -54,9 +54,7 @@ Slots `$E0-$EE` are scanned for memory packs with extra themes, which use the sa
 - Animation: `[duration][frame]` pairs; `00 xx` ends or loops.
 - Lettering drawn as sprites can be laid out again by editing the frame, as long as its size fits or it is moved.
 
-## Hints for phase 2 (guesses until tried)
+## Reaching screens
 
-- Mode menu order: さめがめ, うらがめ, つめがめ, ランキング, オプション. Cold-boot routes that work, in
-  `tools/routes/`: `play1` (first board), `ura`, `puzzle1`, `password`, `editor`, `ranking`, `options`.
-- Puzzle passwords are 4 digits, and the editor (くみたて) saves to SRAM: both are cheap ways into late puzzles.
-- `$48/$49` choose the string: calling `$81:9C9F` with them shows any message in its own box.
+- Any screen from a cold boot: the debug tool (`modes.md`). Routes with plain button presses, for checks without a warp,
+  in `tools/routes/`: `play1` (first board), `ura`, `puzzle1`, `password`, `editor`, `ranking`, `options`.

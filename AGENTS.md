@@ -8,6 +8,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/samegame_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
+- Scenes:   `python -X utf8 tools/debug/tour.py [scene ...]` (any screen from a cold boot, shots + sheets in `work/qa/tour/`; `--list` names them), `tools/debug/strings.py --ids 0:3,7-9` (any message in the game's own box), `tools/debug/save.py` (save editor). Details: `docs/re/modes.md`
+- States:   `python -X utf8 tools/debug/check.py` (phase-2 check: a cold boot, state and proof shot per scene in `work/states/`, all strings, edited saves; slow, run it in the background; `--resume` after a killed run)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 

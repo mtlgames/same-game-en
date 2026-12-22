@@ -50,7 +50,7 @@ There is **no lowercase** and no Latin punctuation: phase 5 draws those glyphs (
 | 0E | toggle bit 2 of `$057D`: draw at once instead of letter by letter | verified (code) |
 | 0F | like `01`, but one tile row down | verified (code) |
 | 10 / 11 | print the number in `$0580`: last 2 digits / all 5, leading zeros blank | verified (code) |
-| 12 | sets `$0587` = 1; it sits before で〜す and ね〜 | guess: the speaker's gesture (her face changes at つめがめで〜す, route `puzzle1.txt`) |
+| 12 | sets `$0587` = 1; it sits before で〜す and ね〜 | the speaker's gesture: seen in the emulator, she cheers at つめがめで〜す (scene `pz_greeting`) |
 | 13, 14 | nothing | verified (code) |
 
 The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, so the puzzle-mode window is probably 3 lines of
@@ -66,7 +66,12 @@ The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, so the puzzle
 - Glyphs go to a ring of 64 slots from VRAM word `$5800` (counter `$0568`, tile `$100` + 2 x slot); every character
   drawn takes a new slot. **A screen with more than 64 characters overwrites its first ones**: check long English
   menus in the phase 5 spike.
-- Callers of `$81:9C9F`: 0x1918A (demo line), 0x1A6C9-0x1AAEE (editor), 0x1B6EE-0x1BA6E (puzzle mode).
+- Callers of `$81:9C9F`: 0x1918A (demo line), 0x1A6C9-0x1AAEE (editor), 0x1B6EE-0x1BA6E (puzzle mode): 18 calls, the
+  same 18 in a raw byte search as in the trace. Puzzle mode takes `$49` from the goal type `$1918` (0.00-0.11), the
+  praise table 0x1B75D (0.12-0.19, one byte per puzzle) or a constant (0.20, 0.23-0.25).
+- **Never shown** (no caller passes them; read from the code): 0.21, 0.22, 0.26-0.31, 1.08, 1.09. Translate them anyway,
+  but they need no fitted box and `textcover.py` should skip them.
+- Any string in the game's own box: `python -X utf8 tools/debug/strings.py --ids 0:23,1:0-13` (`modes.md`).
 
 ## Other text that is not graphics
 
