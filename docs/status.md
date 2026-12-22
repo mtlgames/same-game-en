@@ -34,7 +34,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     stay (D5, D13). Seen in the emulator: all 64 scenes, all 50 strings, typing a name, the staff roll. The outside
     review found the Ura Game timer labels swapped (Fast/Slow); fixed, tested against the ROM's timer lengths, compared
     with the original on screen, text and story reviewed again (round 5).
-  - Phase 7, insert, fit, check (2026-12-23): check `tools/insert_check.py` (8 s, no emulator). `tests/test_insert.py`
+  - Phase 7, insert, fit, check (2026-12-23): check `tools/insert_check.py` (8 s, no emulator; when a gitignored
+    box shot is missing it runs `marker_check.py`, about a minute). `tests/test_insert.py`
     holds each build step to its ranges in `docs/re/writes.tsv` and reads every block, frame, string, name and staff
     line back through the finished ROM's own pointers; eight kinds of deliberate damage were all caught. Polish list
     empty; five lines improved, text and story reviewed again (rounds 6 and 7, approved).

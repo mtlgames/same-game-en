@@ -28,9 +28,11 @@ from skill import SKILL  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
 SHOTS = ROOT / "work" / "qa" / "shots"
+NEW = ROOT / "work" / "qa" / "box_new"  # shots of the running check; they replace those in SHOTS when all runs are done
 BOX_SHOTS = [("box_goal.png", "marker", 0, 11), ("box_puzzle.png", "marker", 0, 24), ("box_editor.png", "marker", 1, 1),
              ("box_demo.png", "marker", 2, 0)]
 SCENE_SHOTS = [("staff_roll", 1450, "box_staff.png"), ("rank_easy", 0, "box_ranking.png")]
+SHOT_NAMES = [s[0] for s in BOX_SHOTS] + [s[2] for s in SCENE_SHOTS]
 NUMBERS = {"{num2}": "45", "{num5}": "12345"}  # strview.lua prints 12345
 ALL = "".join(map(chr, range(0x20, 0x7F))).translate({ord("{"): None, ord("}"): None}) + "  " + msgfont.EXTRA + "  "
 
@@ -136,7 +138,7 @@ def scene_shot(rom, scene, frames, shot):
                        encoding="utf-8", errors="replace")
     if r.returncode or not (out / "final.png").is_file():
         return [f"{scene}: emu.py exit {r.returncode}: {(r.stdout + r.stderr).strip()[-300:]}"]
-    shutil.copy(out / "final.png", SHOTS / shot)
+    shutil.copy(out / "final.png", NEW / shot)
     return []
 
 
@@ -144,9 +146,21 @@ def string_shots():
     for name, build_name, group, index in BOX_SHOTS:
         found = list((ROOT / "work/qa" / build_name).glob(f"g{group}_*/s{group}_{index:02d}.png"))
         if len(found) == 1:
-            shutil.copy(found[0], SHOTS / name)
+            shutil.copy(found[0], NEW / name)
         else:
             yield f"{name}: {len(found)} shots of string {group}.{index:02d}"
+
+
+def swap_shots():
+    """Old box shots out, new ones in. Only after all runs, so a killed check leaves the last full set in place."""
+    for name in SHOT_NAMES:
+        (SHOTS / name).unlink(missing_ok=True)
+        if (NEW / name).is_file():
+            (NEW / name).replace(SHOTS / name)
+
+
+def missing_shots():
+    return [name for name in SHOT_NAMES if not (SHOTS / name).is_file()]
 
 
 def box_text():
@@ -174,8 +188,9 @@ def main():
     tests = {"marker": build.marker_script(), "torture": torture_script()}
     for name, script in [*tests.items(), ("script/", {"messages": gametext.load("messages")})]:
         bad += [f"{name}: {p}" for e in script["messages"] for p in layout.problems(e, gametext.message(e))]
-    SHOTS.mkdir(parents=True, exist_ok=True)
-    for old in SHOTS.glob("box_*.png"):
+    for folder in (SHOTS, NEW):
+        folder.mkdir(parents=True, exist_ok=True)
+    for old in NEW.glob("box_*.png"):
         old.unlink()
     roms = {name: build.build(ROOT / "build" / f"samegame_{name}.sfc", script) for name, script in tests.items()}
     with ThreadPoolExecutor(4) as ex:
@@ -184,6 +199,7 @@ def main():
         for job in jobs:
             bad += job.result()
     bad += string_shots()
+    swap_shots()
     boxes = subprocess.run(PY + [f"{SKILL}/scripts/boxes.py", str(box_text()), "docs/boxes.tsv"], cwd=ROOT,
                            capture_output=True, text=True, encoding="utf-8")
     if boxes.returncode:
