@@ -10,6 +10,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Scenes:   `python -X utf8 tools/debug/tour.py [scene ...]` (any screen from a cold boot, shots + sheets in `work/qa/tour/`; `--list` names them), `tools/debug/strings.py --ids 0:3,7-9` (any message in the game's own box), `tools/debug/save.py` (save editor). Details: `docs/re/modes.md`
 - States:   `python -X utf8 tools/debug/check.py` (phase-2 check: a cold boot, state and proof shot per scene in `work/states/`, all strings, edited saves; slow, run it in the background; `--resume` after a killed run)
+- Identity: `python -X utf8 tools/rebuild.py` (phase-3 check: unpack + repack = the original ROM); after a change to it, `python -X utf8 tools/debug/moved.py` (all blocks moved, 64 scenes compared with the original; run it in the background)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 

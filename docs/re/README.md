@@ -19,5 +19,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | [save.md](save.md) | battery save layout and the boot checks that wipe it, save editor | verified; edited saves boot in the check |
 
 Tools: `tools/dump_text.py` (strings), `tools/blocks.py` (LZ inventory), `tools/assets.py` (record -> VRAM, renders
-tilemaps), `tools/frames.py` (sprite phrases), `tools/lz.py` (codec), `tools/trace_dis.py` (disassembly
-of all reachable code), `tools/recon_check.py` (checks these notes), `tools/debug/` (warps, strings, saves: `modes.md`).
+tilemaps), `tools/frames.py` (sprite phrases), `tools/lz.py` (codec), `tools/rebuild.py` (unpack, repack, move blocks),
+`tools/trace_dis.py` (disassembly of all reachable code), `tools/recon_check.py` (checks these notes), `tools/debug/` (warps, strings, saves: `modes.md`).

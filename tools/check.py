@@ -13,7 +13,8 @@ PY = [sys.executable, "-X", "utf8"]
 
 
 def steps():
-    yield PY + ["-m", "pytest", "-q", "tests"]
+    for test in sorted((ROOT / "tests").glob("test_*.py")):
+        yield PY + ["-m", "pytest", "-q", "--durations=3", f"tests/{test.name}"]
     if (ROOT / "tools" / "batches.py").is_file():
         yield PY + ["tools/batches.py", "lint"]
 

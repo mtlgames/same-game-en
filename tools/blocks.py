@@ -5,7 +5,8 @@
 
 How it finds them: candidates are every 24-bit pointer in the code and table area, every address loaded as three
 immediates, and the start of each data region. A candidate counts only when its data ends where another candidate
-starts, with at most a palette between them (blocks sit back to back).
+starts, with at most a palette between them (blocks sit back to back), and when packing its data again gives the same
+bytes: raw data that happens to decode never does.
 """
 import argparse
 import pathlib
@@ -15,6 +16,7 @@ import lz
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROM = ROOT / "rom" / "Same Game (Japan).sfc"
+HEAD = {"tiles": 2, "map": 4}  # bytes before the packed data
 TABLES = (0x18000, 0x2E02E)  # code and resource tables that hold block pointers
 DATA = ((0x40, 0xAAD), (0x3F000, 0x3F058), (0x40000, 0x731B0), (0x80000, 0x9E1A3))
 IMMEDIATE = re.compile(rb"\xa9(.)\x85\xc5\xa9(.)\x85\xc6\xa9(.)\x85\xc7", re.S)  # LDA #lo STA $C5 ... STA $C7
@@ -59,7 +61,8 @@ def pointers(d):
 
 
 def inventory(d):
-    """{offset: (kind, end, data)}. A block counts when its end is another pointer or a palette of 0x20*n bytes later."""
+    """{offset: (kind, end, data)}. A block counts when its end is another pointer or a palette of 0x20*n bytes later,
+    and its data packs to the same bytes again."""
     ptrs = pointers(d)
     blocks, todo, seen = {}, sorted(set(ptrs) | {a for a, _ in DATA}), set()
     edges = set(ptrs) | {b for _, b in DATA}
@@ -74,7 +77,7 @@ def inventory(d):
                 continue
             end = r[1]
             gap = next((g for g in (0, *range(0x20, 0x220, 0x20), *range(1, 0x20)) if end + g in edges), None)
-            if gap is None:
+            if gap is None or lz.compress(r[0]) != d[o + HEAD[kind]:end]:
                 continue
             blocks[o] = (kind, end, r[0])
             break

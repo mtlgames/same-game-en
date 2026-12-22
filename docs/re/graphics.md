@@ -67,4 +67,3 @@ Things that shape the plan:
   (digits), 00040 00663 (debug font).
 - Pictures only: 3F000 (2bpp ▶ ▼ marks) 00A51 40C56 43FF2 44AE3 53147 55708 5A48E 5EA07 60036 63998 649ED 6608C 678EB 71B6C 89842 89C36 8AF74
   8C976 8DC62 8F606 9D867 9DDDD.
-- False hits of the block scan (raw sprite data that happens to decode): 8193E 87E20 88500 88580 88582.

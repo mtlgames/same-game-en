@@ -25,5 +25,11 @@
   STA`), which a scan for 24-bit pointers misses.
 - pipeline.md (Recon): with one message routine, compare its calls in a raw byte search with those in the trace, then
   read their arguments: that lists the strings the game never shows, which `textcover.py` would report for ever.
+- pipeline.md (Identity build): a window write position of `256-17` (or `4096-18`) points to Okumura's LZSS.C. If its
+  tree search gives the right lengths but some other positions, try one tree for the whole window instead of 256 roots:
+  that made all 125 blocks of Same Game byte-identical. Score every token, not only the first mismatch: when all
+  lengths agree, the packer's state doesn't depend on the positions it chose.
+- pipeline.md (Recon): with a byte-exact packer, "packs to the same bytes" is the best test for a real block. It threw
+  out 8 of 133 blocks that the pointer and end-offset rules had accepted.
 - setup.md: the template's `.gitignore` has `tools/*/` without `!tools/emu-config/`, so the committed emulator settings
   are ignored until that line is added.

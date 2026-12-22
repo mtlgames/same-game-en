@@ -19,21 +19,35 @@ address & 0x3FFFFF.
 | 80000-9E1A3 | board themes: LZ backgrounds, raw piece sprites (stored row by row), palettes | verified for the LZ part |
 | A0000-F6A60 | sound: BRR samples and sequences, streamed to the APU by `$80:B6D3` | verified for the samples |
 
-## Free-space candidates (runs of 0xFF; not proven free - trap-fill and tour before use)
+## Free-space candidates (runs of 0xFF; filled with noise except 3EB70-3F000 and the end of 37CDF-3C000: 64 scenes unchanged)
 
 062EF-08000, 0EB05-0FFA0, 10000-18000, 1F59A-28000, 2E02E-37800, 37CDF-3C000, 3EB70-3F000 (0x00), 3F058-40000,
 731B0-80000, 9E1A3-A0000, F6A60-100000. About 200 KiB, so no expansion should be needed. The lower half of each bank is
 only reachable as `$C0-$CF:0000-7FFF`.
 
-## Compression - verified (`tools/lz.py`; 100+ blocks end exactly where the next block or palette starts)
+## Compression - verified (`tools/lz.py`; all 125 blocks unpack and pack back to the same bytes)
 
 LZSS, decoder `$80:A5BA` (init) and `$80:A5E3` (next byte):
 - Flag byte, MSB first: 1 = literal byte, 0 = match.
 - Match: one byte = absolute position in a 256-byte window, then a length nibble. Two matches share a byte: the low
   nibble belongs to the first. Length = nibble + 2 (2-17).
 - The window (`$0300`) starts zero-filled with the write position at `$EF`.
-- No compressor yet: phase 3 writes one. If a redraw packs larger than the original, move it to free space and update
-  its pointer in the resource record.
+- `lz.compress` repeats the developers' packer: Okumura's LZSS.C with one search tree for the whole window instead of
+  one per first byte, and comparisons that stop at the end of the input. Between equally long matches the tree's shape
+  decides, so any other packer gives valid but different bytes.
+- The decoder carries into the bank byte (blocks 4F108, 5EA07, 6FD28 and 8F606 cross a bank), so a block fits anywhere.
+
+## Repacking - verified (`tools/rebuild.py`)
+
+- `unpack` gives the 125 blocks and 50 strings, `pack` writes them back with all 159 block pointers and the string
+  pointers. Unedited = the original ROM (`tests/test_identity.py`). Block pointers are 24-bit addresses in the records,
+  in tables at 0x1B1D8, 0x2805A and 0x2D60A, one at 0x909E (block 3F000), and `LDA #` triples in code.
+- A block that outgrows its place moves to free space; strings may grow up to 0x3BFFF. Groups 2 and 1 move behind
+  group 0 when they no longer fit before the table of groups, whose address is fixed in code.
+- `tools/debug/moved.py`: all 64 debug scenes are pixel-identical to the original with every block and string moved and
+  random bytes in the old places and the unused free space. So no pointer is missing, and no scene reads those bytes.
+- Boards and colour cycling depend on the frame a load or text ends. A different shot with another random board is a
+  timing change, not broken data: compare the tiles, not the layout.
 
 Block types: tiles `[words:16][LZ]`, loader `$80:CDA6`; tilemap `[x][y][w][h][LZ, w*h words]`, loaders `$80:CED2`
 (as stored) and `$80:CE83` (offset by `$8D/$8E`). `$0EF0` is added to every tilemap word (tile base and palette). `$C8`
