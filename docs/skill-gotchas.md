@@ -79,3 +79,10 @@
   `docs/release/` is silently never committed.
 - pipeline.md (Release): `jp_left.py --tbl` over an engine whose English codes reuse the kana byte values reports the English
   as Japanese; with `--orig` (unchanged bytes only) the scan is exact.
+- emulator-qa.md (Agent playtest): a press that starts with a dash (`-*70`, no button held) is read as an option by `play.py`:
+  options first, then `--`, then SESSION and the presses.
+- graphics.md (Edit and re-import): redrawn wallpaper letters can fill a gap in a heading drawn over them ("1 WIN A MATCH"
+  from the A of URA GAME). Look at every heading over the new wallpaper, also ones the original already had in English.
+- emulator-qa.md (Debug tool): a warp straight into a screen can miss sprites that an earlier screen loads (here the title
+  or mode menu), and then a heading is simply absent on both ROMs, so a side-by-side review passes it. Compare such a warp
+  once with the same screen reached by playing.

@@ -38,7 +38,7 @@ warps of the debug tool: `python -X utf8 tools/debug/tour.py <scene>` (`modes.md
 | 25 | Error: controller | コントローラーの接続が異常です。 | 67A66 (2bpp) | map 682B3 | `err_controller` |
 | 26 | Error: memory pack | メモリーパックがセットされていません。 (then as 24) | 67A66 (2bpp) | map 68336 | `err_memory_pack` |
 | 27 | Menu wallpaper | 鮫 and 亀 among SAME GAME | 4022C | maps 40000 4090D 4D3DE 4D640 6F87E 7280A | `menu` `sg_level` |
-| 28 | うらがめ wallpaper | うらがめ among URA GAME | 5053A | maps 50151 55E16 5A972 4EC7F 51BDF | `ura_who` `ura_draw` `ura_1p_win` |
+| 28 | うらがめ wallpaper | うらがめ among URA GAME | 5053A | maps 50151 55E16 5A972 4EC7F 51BDF | `ura_who` `ura_draw` `ura_1p_win` `ura_match_end` |
 | 29 | つめがめ wallpaper | つめがめ among TSUME GAME | 5BAC5 | maps 5CD93 5DCFE 5E144 60D3B | `pz_menu` `pz_card_10` |
 
 **State (phase 6, 2026-12-23): all 29 rows are redrawn.** Texts: `script/graphics.json` (by row); drawing: `tools/gfx.py`

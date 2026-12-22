@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release (not started). Last build (2026-12-23): sha1 663e7ec6, smoke passes, every screen toured and
-  reviewed on it.
+- **Phase:** 9. Release (done: v1.0 built and verified, not published). Last build (2026-12-23): sha1 93d87f51, smoke
+  passes, every screen toured and reviewed on it.
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -44,13 +44,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     Screens). Its check: smoke, verdicts, text coverage, sheet list, 32 centred texts measured (`docs/centred.tsv`).
     Found and fixed: button mark touching "Tsume Game!" (0.23 reordered, text reviews round 8), pattern cut beside the
     wallpaper letters, timer values and "EXECUTIVE PRODUCER" off centre. Phase 2's check passes with the new scenes.
-- **Next:** phase 9, release: `tools/release.py` from the skill's `assets/release.py`, with `qa.py check` and
-  `insert_check.py` in its chain; `vqa.py --passes 2` on the release candidate; agent playtest of each mode; README with
-  hashes and the 4 project-page images (`docs/screenshots/`). After any script edit run `tools/review.py text` and `story`
-  again, after any build change `qa.py tour`, `manifest` and `vqa.py`.
-- **For phase 9:** not covered by the tour: a puzzle saved in the editor and loaded again after a restart, a right and a
-  wrong password in つめがめ, a whole うらがめ match played to its end, two controllers. Good goals for the playtesters.
-  `work/qa` (tours, verdicts) is gitignored: on a new clone the phase-8 check needs both tours and the reviews again.
+  - Phase 9, release (2026-12-23): `tools/release.py --version 1.0 --force` is the check (about a minute): all gates,
+    patch, re-apply to a clean original, audit, zip in `release/` (gitignored). The release candidate had a review of all
+    sheets in two passes and five playtests (`bugs.md`, `playtester-brief.md`): whole games and matches in every mode, a
+    second controller, right and wrong passwords, editor puzzles and progress after a restart. One bug, fixed: "1 WIN A
+    MATCH". Its scene `ura_match_end` is new in the tour. README, the zip's README (`docs/zip/`) and page images are done.
+- **Next:** publishing v1.0 is the owner's call (skill, `references/pipeline.md`, Publish). After any script edit run
+  `tools/review.py text` and `story` again, after any build change `qa.py tour`, `manifest` and `vqa.py`, then release.py.
+- **Not tested:** real hardware, memory packs with extra pieces and puzzles (none available); both are in the READMEs. Only
+  toured, not played: PERFECT! after a real cleared board, puzzles after 4 (except 10).
+- `work/qa` (tours, verdicts) is gitignored: on a new clone the phase-8 and 9 checks need both tours and the reviews again.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Put many shots or probes into one run (`tour.py` does), start runs in the background, and never wrap `emu.py` in
   `timeout`: the wait counts, and the run dies before it starts.

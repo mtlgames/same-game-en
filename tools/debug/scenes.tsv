@@ -37,6 +37,7 @@ ura_rules_3	7E0041=08	1000
 ura_play	7E0041=08	1700
 ura_1p_win	7E0041=08	1200
 ura_2p_win	7E0041=08	1200
+ura_match_end	7E0041=08	9000
 ura_draw	7E0041=08	800
 ura_match_1p	7E0041=08	800
 ura_match_2p	7E0041=08	800

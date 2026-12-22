@@ -33,5 +33,7 @@ and vqa again; sheets whose pixels didn't change keep their verdict. Centred tex
 |---|---|---|---|
 | 1 | 121 | 10: the button mark touches "Tsume Game!" (2 sheets), pattern cut beside the wallpaper letters (2), 6 sheets too small to read | text reordered and the lint asks for 4 px of air; letters placed on tile edges; staff roll and demo line at double and triple size |
 | 2 | 83 new or changed | 4: timer values not centred under the number (3), "EXECUTIVE PRODUCER" 8 px off centre | both centred by the build, measured by tests |
+| 3, release candidate, `--passes 2` | 131, all again | none | - |
+| 4, `--passes 2` | 13: the 12 on the Ura Game wallpaper, and `ura_match_end` (new) | none | after the fix for "1 WIN A MATCH", found by a playtester (`bugs.md`); the warps to the seesaw never drew that heading |
 
 reviewed: da5a442788c15f3e16759d47bdd93eba6612d12a approved

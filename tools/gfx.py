@@ -496,7 +496,8 @@ WALLS = (
     (0x5053A, (0x50151, 0x55E16, 0x5A972, 0x4EC7F, 0x51BDF), 88, 64, {
         "wall.u": [(227, -14, BLUE), (67, 2, BLUE), (227, 50, BLUE), (99, 82, YELLOW), (131, 162, BLUE), (3, 194, YELLOW),
                    (227, 242, BLUE)],
-        "wall.ra": [(99, 17, YELLOW), (131, 97, BLUE), (3, 129, YELLOW), (163, 177, YELLOW), (35, 209, BLUE)],
+        # the first one 16 px left of ら: its A filled the gap of the round heading, "1 WIN A MATCH"
+        "wall.ra": [(83, 17, YELLOW), (131, 97, BLUE), (3, 129, YELLOW), (163, 177, YELLOW), (35, 209, BLUE)],
         "wall.ga": [(129, 1, BLUE), (1, 33, YELLOW), (161, 81, YELLOW), (33, 113, BLUE), (193, 161, BLUE), (65, 193, YELLOW)],
         "wall.me": [(162, 18, YELLOW), (34, 50, BLUE), (194, 98, BLUE), (66, 130, YELLOW), (226, 178, YELLOW),
                     (98, 210, BLUE)]}),
