@@ -31,13 +31,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 6, translate (2026-12-23): all 238 entries of `script/` (50 messages, 68 staff lines, 40 ranking names, 80 pieces
     of graphics text) in English, all 29 survey rows redrawn; check `tools/translate_check.py` (lint, graphics tests, story
     pass, text review for exactly this text: any script edit needs a new round, `docs/review.md`). Only the two title kanji
-    stay (D5, D13). Seen in the emulator: all 64 scenes, all 50 strings, typing a name, the staff roll.
+    stay (D5, D13). Seen in the emulator: all 64 scenes, all 50 strings, typing a name, the staff roll. The outside
+    review found the Ura Game timer labels swapped (Fast/Slow); fixed, tested against the ROM's timer lengths, compared
+    with the original on screen, text and story reviewed again (round 5).
 - **Next:** phase 7, insert, fit, check. The build already imports everything, so what is left is small:
   - one open note in `docs/polish.md`; after a script edit run `tools/review.py text` and `story` again;
   - `romdiff.py` with the allowed ranges (docs/re/map.md: blocks, free space, frames 062F0-07000, the patched code bytes
     in `gfx.py`) as part of `tools/check.py`, then set the phase's check in status.json.
 - **For phase 8:** a typed name was seen in its box, not yet in the saved ranking (the warp starts with a score of its own):
   play a short game with a ranking score (`tools/routes/ranking.txt`), then look at the table after a reset.
+  The Ura Game timer's fourth value, "Off", has not been seen on screen either: `ura_rules` with Right pressed 3 times.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Put many shots or probes into one run (`tour.py` does), start runs in the background, and never wrap `emu.py` in
   `timeout`: the wait counts, and the run dies before it starts.

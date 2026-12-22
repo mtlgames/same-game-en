@@ -23,7 +23,7 @@ warps of the debug tool: `python -X utf8 tools/debug/tour.py <scene>` (`modes.md
 | 10 | Ranking | 1ばん-5ばん | 4891E 4B997 | maps 4D87A 4D5E6 | `rank_easy` `rank_password` |
 | 11 | Name entry | kana keyboard with ゛゜ and 終 | 4A0B6 4B997 | map 4CFB6 | `name_entry` |
 | 12 | Ranking | subheadings とくてん, のこりこま; 今回のパスワード (on the ranking after a game, mode 0E: the score as a contest code) | 4D955 | frames 1CC5/25-26; 24 | `rank_easy` `rank_easy_left` `rank_password` |
-| 13 | うらがめ setup | えらんでね; ルールをきめてね, 勝戦回数, タイム, ふつう, おそい, はやい | 6FD28 | maps 4EFEB 51F16, values swapped by code | `ura_who` `ura_rules` `ura_rules_2` `ura_rules_3` |
+| 13 | うらがめ setup | えらんでね; ルールをきめてね, 勝戦回数, タイム (value `$18F4`: 0 はやい, 1 ふつう, 2 おそい, 3 OFF; lengths at `$81:C909`) | 6FD28 | maps 4EFEB 51F16, values swapped by code | `ura_who` `ura_rules` `ura_rules_2` `ura_rules_3` |
 | 14 | うらがめ setup | COM よわい, ふつう, つよい | 4F108 | frames 378A/2-4 | `ura_com_weak` `ura_com_normal` `ura_com_strong` |
 | 15 | さめがめ, つめがめ pause window (L or R; also after the ranking) | もういちど, つぎのめん, もうやめる, パスワード | 52056 | frames from the record at `$1D2F` + 9 + 3 x (`$0EC8` - 1) | `sg_pause` `sg_after` `pz_pause` |
 | 16 | うらがめ after a match | えらんでね; つづける, やめる | 5ADCB | map 5ACD1 | `ura_again` |

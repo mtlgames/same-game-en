@@ -58,6 +58,17 @@ def test_every_english_text_is_drawn(rom, monkeypatch):
     assert len(out) == len(rom)
 
 
+@needs_rom
+def test_timer_labels_follow_the_timer_lengths(rom):
+    """The game picks label and length by the same value ($18F4); the lengths are at $81:C909."""
+    lengths = rom[0x1C909:0x1C90D]
+    order = sorted(range(3), key=lambda v: lengths[v]) + [3]
+    assert lengths[3] == 0  # no timer
+    entries = {e["id"]: (e["jp"], e["en"]) for e in ENTRIES}
+    assert [entries[f"ura.time.{v}"] for v in order] == [
+        ("はやい", "Fast"), ("ふつう", "Normal"), ("おそい", "Slow"), ("OFF", "Off")]
+
+
 @pytest.mark.parametrize("bpp", [2, 4, 8])
 def test_tile_roundtrip(bpp):
     data = random.Random(bpp).randbytes(bpp * 8 * 3)

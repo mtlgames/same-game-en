@@ -45,7 +45,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | パスワード | Password | | | |
 
 ## Decisions from earlier batches
-- 勝戦回数 (games needed to win a match) = "First to" + the number. タイム = Timer: Slow, Normal, Fast, Off.
+- 勝戦回数 (games needed to win a match) = "First to" + the number. タイム = Timer: Fast, Normal, Slow, Off (the game's order).
 - くみたて = Editor. じょうけん = Goal ("Set Goal"). 10問正解 = 10 Solved!
 - つぎのめん = Next Board: Same Game deals random boards, so it has no numbered stages; "stage" (ステージ) is the editor's
   slot. The demo ticker holds 224 px (about 42 letters), a ranking cell row 4 letters without digits.

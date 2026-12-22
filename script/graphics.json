@@ -220,8 +220,8 @@
   {
    "id": "ura.time.0",
    "row": 13,
-   "jp": "おそい",
-   "en": "Slow"
+   "jp": "はやい",
+   "en": "Fast"
   },
   {
    "id": "ura.time.1",
@@ -232,8 +232,8 @@
   {
    "id": "ura.time.2",
    "row": 13,
-   "jp": "はやい",
-   "en": "Fast"
+   "jp": "おそい",
+   "en": "Slow"
   },
   {
    "id": "ura.time.3",

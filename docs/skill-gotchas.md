@@ -51,3 +51,7 @@
   exempt those entries. `--selftest` stops working once the ADAPTER is fitted, so it was dropped.
 - emulator-qa.md (Debug tool): a warp script that stops its run when the scene settles ignores `--route`; save a state
   with `--state-out` there and go on from it with the same build.
+- translation.md (Review): a `jp` entered for the wrong value of a code-picked label (はやい/おそい swapped) passes every
+  text review, because the English matches the wrong `jp`. Compare each such scene on both ROMs, or test against the ROM.
+- translation.md (Story pass): `qa_gate.py verdict` before `init` on the new chapter gives a stale verdict, and the same
+  verdict line written again stays stale (`.mtimes` keeps the first-seen time by content). Run `init` first.
