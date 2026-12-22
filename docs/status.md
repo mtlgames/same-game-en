@@ -2,22 +2,23 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 1. Research and recon (not started). Last build: unmodified copy of the ROM (2026-12-22).
+- **Phase:** 2. Debug tool (not started). Last build: unmodified copy of the ROM (2026-12-22).
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
     GUI (D = Start took the title to the mode menu).
-- **Next:** phase 1: earlier patches and docs, header, compression, text encoding, pointer tables, control codes,
-  graphics-text survey into `docs/re/`.
-- **Seen so far (cold boot, no analysis yet):**
-  - Header: HiROM + FastROM, 1 MiB, 8 KiB battery SRAM, checksum valid, internal title `Same Game Tsume Game`.
-  - Title from about frame 250: logo 鮫亀 with small さめ / がめ kana, PUSH START and a copyright line. Left alone, it
-    starts a demo at about frame 2300, with a status line in Japanese at the bottom.
-  - Route `tools/routes/boot.txt`: title, mode menu (モードをえらんでね: さめがめ, うらがめ, つめがめ, ランキング,
-    オプション), level select (レベルをえらんでね, three characters with labelled buttons), piece select
-    (こまをえらんでね, one name label), then black: the route ends about there, so what follows is unseen.
-  - The menu lettering looks drawn as graphics (outlined, coloured). Not proven yet.
-- **Emulator runs can queue:** the slots are shared with the other projects on this machine (10 at once). Put many
-  shots or probes into one run, and start long runs in the background.
+  - Phase 1, recon (2026-12-23): notes in `docs/re/` (index: `docs/re/README.md`); check `tools/recon_check.py`. In
+    short: 50 real strings in one engine (`text.md`), everything else is LZ-packed graphics with 29 survey rows
+    (`graphics.md`), pointers sit in one resource table (`map.md`). No earlier English patch turned up in a web search.
+- **Next:** phase 2, debug tool: reach every row of the survey table in `docs/re/graphics.md` from a cold boot. Rows
+  marked "no" under "Seen in emulator" are the ones to reach first; rows 24-26 (hardware error screens) need the check
+  forced. Hints are at the end of `docs/re/map.md`.
+- **Still open from recon** (settle while touring in phase 2):
+  - which sprite frames place the pause/retry words (row 15) and where block 65D75 is used (row 23);
+  - the raw piece sprites of the board themes are stored row by row and were not checked for lettering one by one:
+    look at every theme on screen.
+- **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
+  Put many shots or probes into one run, start runs in the background, and never wrap `emu.py` in `timeout`: the wait
+  counts, and the run dies before it starts.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing.

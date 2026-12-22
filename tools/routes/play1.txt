@@ -1,0 +1,24 @@
+# Cold boot into the first game (samegame, default level and piece), then clear a few groups.
+400 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
+4 start
+500 -
+4 a
+60 -
+4 a
+120 -
+8 right
+45 -
+4 a
+60 -
+4 a
+120 -
+4 start
+200 -
+4 select
+200 -

@@ -1,0 +1,15 @@
+400 -
+4 start
+200 -
+6 down
+40 -
+4 start
+260 -
+4 start
+220 -
+4 start
+220 -
+4 start
+220 -
+4 start
+500 -
