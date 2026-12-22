@@ -2,7 +2,7 @@
 # tools/marker_check.py takes the shots new each time. px groups: line_max is px from the text's first column, and
 # tools/layout.py reads it here (it also has the lines per box, the menu indent and the button mark)
 goal	px	72	work/qa/shots/box_goal.png	puzzle panel, text from tile 21,7 (168,56); flat blue ends at x 240; 4 lines above the girl
-puzzle	px	72	work/qa/shots/box_puzzle.png	the same panel; 64 px on the last line of a string that waits for a button
+puzzle	px	72	work/qa/shots/box_puzzle.png	the same panel; 60 px on the last line (mark at 64) of a string that waits for a button
 editor	px	72	work/qa/shots/box_editor.png	the same panel without the girl: 7 lines; menu items start 8 px in
 demo	px	224	work/qa/shots/box_demo.png	one-line ticker, a ring of 256 px: 32 px stay free between two rounds
 staff	stored	32	work/qa/shots/box_staff.png	whole screen in 8 px cells, the line's x included (as leading spaces)

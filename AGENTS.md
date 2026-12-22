@@ -15,6 +15,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Text:     `python -X utf8 tools/gametext.py` (phase-4 check: script/ against the ROM, roundtrip + coverage); `... dump` rewrites `jp`, keeps `en`
 - Script:   `python -X utf8 tools/batches.py lint | fit "text" --id ID | fix FILE.tsv` (all of `script/`, graphics text too); `python -X utf8 tools/translate_check.py` (phase-6 check; after any text edit run `tools/review.py text` and `story`, see `docs/review.md`)
 - Insert:   `python -X utf8 tools/insert_check.py` (phase-7 check, no emulator unless a box shot is missing: all tests, reviews current, boxes, polish list); a new place the build writes to needs a line in `docs/re/writes.tsv`
+- QA:       `python -X utf8 tools/qa.py tour` (every screen, in the background; `--rom "rom/Same Game (Japan).sfc" --name jp` for the original), `... manifest`, reviews (`docs/review.md`), `... check` (phase-8 check)
 - Graphics: `tools/gfx.py` (what is drawn), `tools/art.py` (import), `tools/letters.py` (sheets in `font/`), `tools/ppu.py` (layers of a `tour.py --dump`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

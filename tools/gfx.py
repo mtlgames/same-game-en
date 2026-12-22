@@ -117,7 +117,8 @@ def ura_rules(art):
     for v in range(4):
         pic = letters.blank(48, 16)
         s = texts()[f"ura.time.{v}"]
-        letters.paste(pic, item(s, font="narrow" if s == "Normal" else "title")[:16], 0, 0)
+        word = item(s, font="narrow" if s == "Normal" else "title")[:16]
+        letters.paste(pic, word, middle(word, 0, 48), 0)  # under the number of wins, as the original's three letters
         for q in range(3):
             tiles = [sheet.alloc([row[q * 16 + x:q * 16 + x + 8] for row in pic[y:y + 8]]) for y in (0, 8) for x in (0, 8)]
             at = quads + (5 + v * 3 + q) * 4
@@ -532,6 +533,12 @@ def wall_letters(text, colours):
     return out
 
 
+def snap(at, size):
+    """The place nearest to `at`, 3 px away at most, where `size` px cover the fewest tiles: a letter's tiles lose the
+    pattern around it, so one px over an edge would blank a whole row of SAME GAME."""
+    return min(range(at - 3, at + 4), key=lambda a: ((a + size - 1) // 8 - a // 8, abs(a - at)))
+
+
 def wallpaper(art, block, maps, width, shift, stamps):
     """Rows 27 to 29. The maps of a wallpaper agree on the picture of each cell; windows cover other parts of it in each."""
     sheet = Tiles(art, block)
@@ -564,7 +571,7 @@ def wallpaper(art, block, maps, width, shift, stamps):
     for name, spots in stamps.items():
         for x, y, colours in spots:
             pic = wall_letters(texts()[name], colours)
-            px, py = x + 15 - len(pic[0]) // 2, y + 15 - len(pic) // 2
+            px, py = snap(x + 15 - len(pic[0]) // 2, len(pic[0])), snap(y + 15 - len(pic) // 2, len(pic))
             ink = [(px + i, py + j, v) for j, row in enumerate(pic) for i, v in enumerate(row)
                    if v and 0 <= px + i < 256 and 0 <= py + j < 256]
             # no pattern in the letters' own tiles: like this the same letters elsewhere can share them (256 is the limit)

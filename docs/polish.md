@@ -16,6 +16,11 @@ Minor notes of the reviews (`docs/review.md`). Each is ticked when fixed, or `wa
 - [x] `2.01` - "Come play!!" has no はやく - waived: "all day" carries the impatience
 - [x] `0.23`, second note - only "!" follows the animation - waived: on screen she cheers with the whole name shown
 - [x] `0.23`, third note - "Play at your own pace in Tsume Game!" reads like a manual - fixed: "Take it slow and enjoy ..."
+- [x] `0.23`, on screen - the button mark touches "Tsume Game!" - fixed: "Welcome to Tsume Game! Take it slow and enjoy!"
+- [x] `ura.time.*`, on screen - Fast, Slow and Off were not under the number like the original's - fixed: centred
+- [x] `s23.1`, on screen - "EXECUTIVE PRODUCER" stood 8 px too far left - fixed: staff lines of another length are centred
+  anew, a test measures all 68
+- [x] `wall.*`, on screen - the letters blanked parts of the pattern above them - fixed: placed on tile edges (`gfx.snap`)
 - [x] `s18.1` - "COMPOSITION AND ARRANGEMENT" has no MUSIC - fixed: "MUSIC AND ARRANGEMENT"
 - [x] `err.controller` - the plural is an assumption - fixed: "There is a problem with the controller connection."
 - [x] `board.score` - すこあ〜 is drawn out - waived: a plain label beside the plain Goal and Left

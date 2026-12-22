@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator (not started). Last build (2026-12-23): sha1 f33c96ca, final text, smoke passes. The
-  64-scene tour passed on the build just before the last four text edits; the scenes of three of them were toured again.
+- **Phase:** 9. Release (not started). Last build (2026-12-23): sha1 663e7ec6, smoke passes, every screen toured and
+  reviewed on it.
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -39,12 +39,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
     holds each build step to its ranges in `docs/re/writes.tsv` and reads every block, frame, string, name and staff
     line back through the finished ROM's own pointers; eight kinds of deliberate damage were all caught. Polish list
     empty; five lines improved, text and story reviewed again (rounds 6 and 7, approved).
-- **Next:** phase 8, QA in the emulator: a full tour of the final build (`tools/debug/tour.py`, `strings.py`), contact
-  sheets through `qa_gate.py init` and the review agent (`vqa.py`), stress saves, `inkbox.py`, `textcover.py`; set the
-  phase's check in status.json. After any script edit run `tools/review.py text` and `story` again.
-- **For phase 8:** the staff roll page "MUSIC AND ARRANGEMENT" (s18) is new and not yet seen on screen. A typed name was seen in its box, not yet in the saved ranking (the warp starts with a score of its own):
-  play a short game with a ranking score (`tools/routes/ranking.txt`), then look at the table after a reset.
-  The Ura Game timer's fourth value, "Off", has not been seen on screen either: `ura_rules` with Right pressed 3 times.
+  - Phase 8, QA (2026-12-23): `tools/qa.py` tours 90 scenes, 50 messages, 29 staff pages, three stress saves and a typed
+    name after a restart, on both ROMs; the review agent passed all 131 sheets beside their Japanese twins (`review.md`,
+    Screens). Its check: smoke, verdicts, text coverage, sheet list, 32 centred texts measured (`docs/centred.tsv`).
+    Found and fixed: button mark touching "Tsume Game!" (0.23 reordered, text reviews round 8), pattern cut beside the
+    wallpaper letters, timer values and "EXECUTIVE PRODUCER" off centre. Phase 2's check passes with the new scenes.
+- **Next:** phase 9, release: `tools/release.py` from the skill's `assets/release.py`, with `qa.py check` and
+  `insert_check.py` in its chain; `vqa.py --passes 2` on the release candidate; agent playtest of each mode; README with
+  hashes and the 4 project-page images (`docs/screenshots/`). After any script edit run `tools/review.py text` and `story`
+  again, after any build change `qa.py tour`, `manifest` and `vqa.py`.
+- **For phase 9:** not covered by the tour: a puzzle saved in the editor and loaded again after a restart, a right and a
+  wrong password in つめがめ, a whole うらがめ match played to its end, two controllers. Good goals for the playtesters.
+  `work/qa` (tours, verdicts) is gitignored: on a new clone the phase-8 check needs both tours and the reviews again.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Put many shots or probes into one run (`tour.py` does), start runs in the background, and never wrap `emu.py` in
   `timeout`: the wait counts, and the run dies before it starts.

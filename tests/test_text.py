@@ -73,6 +73,15 @@ def test_longer_staff_roll_keeps_every_page(rom, script):
     assert all(any(x <= i < y for x, y in areas) for i in range(len(rom)) if out[i] != rom[i])
 
 
+def test_staff_lines_are_centred_like_the_originals(script):
+    def centre(line):  # [colour][x][y] text 00, cells of 8 px
+        return line[1] * 8 + (len(line) - 4) * 4
+    for e in script["staff"]:
+        jp, en = gametext.encode_staff(e, "jp"), gametext.encode_staff(e)
+        assert abs(centre(jp) - 128) <= 4, e["id"]  # an odd number of 8 px letters can't be nearer
+        assert abs(centre(en) - 128) <= 4 * (len(en) % 2 == 1), e["id"]
+
+
 def test_english_name_is_padded_to_four_cells(rom, script):
     record = gametext.encode_ranking({**script["ranking"][0], "jp": "あ"}, "jp")
     assert record == bytes((250, 0, 0, 0, 1, 0, 0, 0))

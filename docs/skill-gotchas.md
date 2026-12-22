@@ -59,3 +59,16 @@
   own range. Diff step by step (text, graphics, engine, pack) with a list per step, demand that no two lists share a
   byte, and read every block, frame and string back through the built ROM's own pointers. Flip one byte per kind of data
   to prove the test notices.
+- emulator-qa.md (Visual QA): with `--jp` a sheet of six full screens comes out as twelve and names can't be read: the
+  reviewer said "unreadable" on 6 of 10 issues. Two screens a sheet at `--zoom 2`, or crops, for anything with small text.
+- emulator-qa.md (Visual QA): name the standing non-bugs narrowly. "The wallpaper is a repeating pattern" was in the
+  brief, yet the reviewer still compared it with the original and found a pattern row blanked by our own redraw.
+- graphics.md (Edit and re-import): a stamp that clears the pattern in every tile it touches should sit on tile edges: 1 px
+  over the edge blanked an 8 px row beside every letter, and cost more tiles.
+- pipeline.md (Width gate): a fixed "press a button" mark needs a few px of air in the lint, not just "text ends before it".
+- pipeline.md (Extract): re-centring a credits line by `x + (old - new) // 2` always rounds left: one more letter moves the
+  line a whole 8 px cell. Centre a line of another length on the screen, not relative to the old one.
+- graphics.md (Edit and re-import): a value that code swaps in (timer Fast / Normal / Slow / Off) keeps a fixed field; centre
+  every word in the field, since the original's equally long words hide that it was centred.
+- emulator-qa.md (Debug tool): never rebuild while a warp check is running on `build/`: emulators started later load the
+  new ROM, so one run mixes two builds.

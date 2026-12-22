@@ -88,6 +88,39 @@ local function rank(presses_right, maniac)
     steps = presses("right", presses_right, RANK_IN) }
 end
 local function card(solved, loop) return { mode = 0x09, task = 0x82A083, ram = { [0x7E1914] = solved }, proof = loop or 0x82A0D8 } end
+-- A game that ends with 123456 points, so the name entry opens ($80:CB98: score $0F2B); more steps type on its keyboard
+-- (cursor $08F9 = column, 5 is the gap; $08FA = row). The game then writes the name to the battery save.
+local NAME_IN = 0x82A9DE
+local function key(col, row) return { pc = NAME_IN, delay = 30, keys = "a", ram = { [0x7E08F9] = col, [0x7E08FA] = row } } end
+local function sg_name(more, extra)
+  return sg(1, 0, join(clear(SG_IN), join({ { pc = OVER_IN, delay = 100, keys = "a" } }, more)), with({ at = {
+    [SG_IN] = on_group(), [0x81A156] = { [0x7E001D] = 2 },
+    [0x80CB98] = { [0x7E0F2B] = 0x40, [0x7E0F2C] = 0xE2, [0x7E0F2D] = 0x01, [0x7E0F2E] = 0 } } }, extra))
+end
+local TYPED = { key(2, 2), key(7, 3), key(8, 5), key(8, 2) }  -- "Wg♥!" on the English keyboard
+-- Puzzle editor: its menus are the message engine's (MENU_IN); own puzzles = $30:6190
+local MENU_IN, NUM_IN, STAGE_IN, EDIT_IN = 0x819A9A, 0x81AB89, 0x81A9E2, 0x81A67E
+local function menu(keys)  -- "da" = down, a
+  local t = {}
+  for k in keys:gmatch(".") do t[#t + 1] = { pc = MENU_IN, delay = 40, keys = k == "d" and "down" or k } end
+  return t
+end
+local function digits(n)  -- every digit to its highest value
+  local t = {}
+  for i = 1, n do
+    t[#t + 1] = { pc = NUM_IN, delay = 30, keys = "down" }
+    if i < n then t[#t + 1] = { pc = NUM_IN, delay = 30, keys = "left" } end  -- it starts on the last digit
+  end
+  return t
+end
+local function ed(steps, proof, stages, extra)
+  return with({ mode = 0x10, steps = steps, proof = proof or MENU_IN, ram = stages and { [0x306190] = stages } or nil }, extra)
+end
+local OKAY = { { pc = NUM_IN, delay = 30, keys = "a" } }
+local PLACE = { { pc = EDIT_IN, delay = 90, keys = "a" }, 
+  { pc = EDIT_IN, delay = 30, keys = "right", hold = 2 },  -- 5 frames are two cells of this board
+  { pc = EDIT_IN, delay = 30, keys = "a" } }
+local TEST = join(menu("aa"), join(PLACE, join({ { pc = EDIT_IN, delay = 30, keys = "select" } }, menu("dda"))))
 local function ura(task, proof, ram, steps, settle) return { mode = 0x08, task = task, proof = proof, ram = ram, steps = steps, settle = settle } end
 
 SCENES = {
@@ -116,6 +149,13 @@ SCENES = {
   rank_maniac = rank(6, true), rank_maniac_left = rank(7, true),
   rank_password = { mode = 0x0E, proof = 0x82B60D },
   name_entry = { mode = 0x0E, task = 0x82A99B, proof = 0x82A9DE },
+  rank_normal_left = rank(3), rank_hard_left = rank(5),
+  sg_name_typed = sg_name(TYPED, { proof = NAME_IN }),
+  sg_name_ranked = sg_name(join(TYPED, { { pc = NAME_IN, delay = 30, keys = "start" } }), { proof = 0x82B60D, settle = 400 }),
+  -- the cursor on the last choice of a menu, beside its longest words
+  menu_last = { mode = 0x05, proof = 0x82A4A0, steps = presses("down", 4, 0x82A4A0) },
+  sg_level_last = { mode = 0x0B, proof = LEVEL_IN, steps = presses("down", 2, LEVEL_IN) },
+  sg_pause_last = sg(1, 0, join({ { pc = SG_IN, delay = 60, keys = "l" } }, presses("down", 2, PAUSE_IN)), { proof = PAUSE_IN }),
 
   ura_who = ura(0x81CFA5, WHO_IN),
   ura_com_weak = ura(0x81CFA5, WHO_IN, nil, presses("down", 1, WHO_IN, 60)),
@@ -124,6 +164,7 @@ SCENES = {
   ura_rules = ura(0x81D3F0, RULE_IN),
   ura_rules_2 = ura(0x81D3F0, RULE_IN, nil, join(presses("down", 1, RULE_IN, 60), presses("right", 1, RULE_IN))),
   ura_rules_3 = ura(0x81D3F0, RULE_IN, nil, join(presses("down", 1, RULE_IN, 60), presses("right", 2, RULE_IN))),
+  ura_rules_off = ura(0x81D3F0, RULE_IN, nil, join(presses("down", 1, RULE_IN, 60), presses("right", 3, RULE_IN))),
   ura_play = { mode = 0x08, proof = 0x81EA18, settle = 800,
     steps = { { pc = WHO_IN, delay = 60, keys = "a" }, { pc = RULE_IN, delay = 60, keys = "a" } } },
   ura_1p_win = ura(0x81DA7A, 0x81DAC9, { [0x7E196F] = 9, [0x7E1970] = 1 }, nil, 600),
@@ -134,6 +175,8 @@ SCENES = {
   ura_again = ura(0x81E5D5, 0x81E61D),
 
   pz_menu = { mode = 0x15, proof = PZMENU_IN },
+  pz_menu_load = { mode = 0x15, proof = PZMENU_IN, steps = presses("down", 1, PZMENU_IN) },
+  pz_menu_last = { mode = 0x15, proof = PZMENU_IN, steps = presses("down", 3, PZMENU_IN) },
   pz_select = { mode = 0x15, task = 0x829473, proof = 0x8294FF, ram = { [0x7E19DB] = 1 } },
   pz_password = { mode = 0x15, task = 0x829D20, proof = 0x829D66 },
   pz_greeting = pz({ index = 0 }, nil, { proof = MSG_IN, settle = 420 }),
@@ -150,6 +193,19 @@ SCENES = {
   pz_card_10 = card(10), pz_card_20 = card(20), pz_card_30 = card(30), pz_card_40 = card(40),
   pz_card_50 = card(50, 0x82A2CF),
   editor = { mode = 0x10, proof = 0x819A9A },
+  ed_clear_which = ed(menu("a")), ed_link_which = ed(menu("da")),
+  ed_link_number = ed(join(menu("daa"), digits(2)), NUM_IN),
+  ed_link_goal = ed(join(menu("daa"), join(digits(2), OKAY)), EDIT_IN),
+  ed_score_number = ed(join(menu("dda"), digits(5)), NUM_IN),
+  ed_score_goal = ed(join(menu("dda"), join(digits(5), OKAY)), EDIT_IN),
+  ed_what_next = ed(join(menu("aa"), { { pc = EDIT_IN, delay = 90, keys = "select" } })),
+  ed_choose = ed(nil, nil, 1), ed_load_ask = ed(menu("da"), nil, 1), ed_new_warning = ed(menu("dada"), nil, 1),
+  ed_stage = ed(menu("daa"), STAGE_IN, 1),
+  ed_stage_10 = ed(join(menu("daa"), { { pc = STAGE_IN, delay = 40, keys = "up" } }), STAGE_IN, 10),  -- wraps to the last
+  ed_test = ed(TEST, PZ_IN), ed_test_pause = ed(join(TEST, { { pc = PZ_IN, delay = 90, keys = "l" } }), PAUSE_IN),
+  -- the two pieces placed in the editor are cleared for real, then the game asks what to do with the puzzle
+  ed_save = ed(join(TEST, clear(PZ_IN)), MENU_IN, nil, { at = { [PZ_IN] = on_group() }, settle = 1200 }),
+  ed_saved = ed(join(TEST, join(clear(PZ_IN), menu("a"))), MSG_IN, nil, { at = { [PZ_IN] = on_group() }, settle = 60 }),
   staff_roll = { mode = 0x0F, proof = 0x828E88, settle = 700 },
   -- after the first page the page counter $0453 jumps near the end (28 pages, table $82:CBD6); then the last page and
   -- the fade to its idle loop. For every page: --var EXPLORE=1 --var "SCENE='staff_roll'" --frames 12000 --shot-every 60

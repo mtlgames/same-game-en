@@ -1,0 +1,34 @@
+# Text that must be centred: sheet of work/qa/tour, rect (x,y,w,h: the screen's width or a button's inside), inkbox.py
+# options, what it is. tools/qa.py measures the left and right margins of the ink (255,99,189 = the pink headings).
+menu	0,10,256,40	--ink 255,99,189 --diff 6	Choose a Mode!
+options	0,10,256,42	--ink 255,99,189 --diff 6	Choose Sound!
+sg_level	0,10,256,42	--ink 255,99,189 --diff 6	Choose a Level!
+sg_piece_loose	0,10,256,42	--ink 255,99,189 --diff 6	Choose Pieces!
+name_entry	0,10,256,40	--ink 255,99,189 --diff 6	Congratulations!
+rank_easy	0,10,256,40	--ink 255,99,189 --diff 6	Easy Same Game Rankings
+rank_normal	0,10,256,40	--ink 255,99,189 --diff 6	Normal Same Game Rankings
+rank_hard	0,10,256,40	--ink 255,99,189 --diff 6	Hard Same Game Rankings
+rank_maniac	0,10,256,40	--ink 255,99,189 --diff 6	Maniac Same Game Rankings
+ura_who	0,10,256,40	--ink 255,99,189 --diff 6	Choose Players!
+pz_menu	0,10,256,42	--ink 255,99,189 --diff 6	Choose One!
+pz_select	0,10,256,42	--ink 255,99,189 --diff 6	Choose a Puzzle!
+sg_level	30,202,52,8	--diff 60	button Easy
+sg_level	102,202,52,8	--diff 60	button Normal
+sg_level	174,202,52,8	--diff 60	button Hard
+sg_piece_loose	68,168,120,9	--ink 255,255,255 --diff 6	button Loose Pieces
+sg_piece_joined	68,168,120,9	--ink 255,255,255 --diff 6	button Joined Pieces
+ura_com_weak	50,203,60,14	--ink 255,255,255 --diff 6	button COM Weak
+ura_com_normal	50,203,60,14	--ink 255,255,255 --diff 6	button COM Normal
+ura_com_strong	50,203,60,14	--ink 255,255,255 --diff 6	button COM Strong
+ura_rules	140,141,56,18	--ink 214,214,214 --diff 6	timer Fast, under the number of wins
+ura_rules_2	140,141,56,18	--ink 255,255,255 --diff 6	timer Normal
+ura_rules_3	140,141,56,18	--ink 255,255,255 --diff 6	timer Slow
+ura_rules_off	140,141,56,18	--ink 255,255,255 --diff 6	timer Off
+rank_easy	64,50,128,12	--ink 255,255,0 --diff 6	Score
+rank_easy_left	64,50,128,12	--ink 255,255,0 --diff 6	Pieces Left
+sg_end	0,14,256,28	--ink 255,123,255 --diff 6	No More Moves!
+pz_card_10	64,58,128,18	--ink 0,189,0 --diff 6	10 Solved!
+pz_card_20	64,58,128,18	--ink 0,173,255 --diff 6	20 Solved!
+pz_card_30	64,58,128,18	--ink 255,198,0 --diff 6	30 Solved!
+pz_card_40	64,58,128,18	--ink 255,0,0 --diff 6	40 Solved!
+pz_card_50	0,30,256,50	--ink 90,156,33 --diff 6	PERFECT!

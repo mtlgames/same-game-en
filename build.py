@@ -40,8 +40,22 @@ def build(out=OUT, script=None):
     rom = steps(SRC.read_bytes(), script)[0]["pack"]
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(rom)
+    if not out.exists() or out.read_bytes() != rom:  # the same ROM keeps its time: QA sheets are dated against it
+        out.write_bytes(rom)
+    if out == OUT:
+        (ROOT / "build/strings.tsv").write_text(string_table(rom), encoding="utf-8", newline="\n")
     return out
+
+
+def string_table(rom):
+    """"group.id<TAB>address" of every message as this ROM's own pointers have it, for the skill's textcover.py."""
+    lines = []
+    for g, count in enumerate((32, 14, 4)):  # docs/re/text.md: group table $C3:7A38
+        base = int.from_bytes(rom[0x37A38 + 2 * g:0x37A3A + 2 * g], "little")
+        for i in range(count):
+            p = 0x30000 + base + 2 * i
+            lines.append(f"{g}.{i:02d}\tC3{int.from_bytes(rom[p:p + 2], 'little'):04X}\n")
+    return "".join(lines)
 
 
 def marker_script():

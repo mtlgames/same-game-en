@@ -1,6 +1,6 @@
 """Quick tour: many warp scenes per emulator (a savestate from before the first screen restarts each one), then a sheet.
 
-    python -X utf8 tools/debug/tour.py [NAME ...] [--rom build/samegame_en.sfc] [--out work/qa/tour] [--jobs 5] [--list]
+    python -X utf8 tools/debug/tour.py [NAME ...] [--rom build/samegame_en.sfc] [--out work/qa/tour] [--jobs 5] [--sav S.srm] [--list]
 
 No NAME = every scene of tools/debug/scenes.tsv. OUT/<scene>.png is the proof shot, OUT/sheet*.png the contact sheets.
 Exit 1 unless every scene did all its steps, shows the mode byte of scenes.tsv and still runs its own screen's loop.
@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--rom", default="build/samegame_en.sfc")
     ap.add_argument("--out", default="work/qa/tour")
     ap.add_argument("--jobs", type=int, default=5)
+    ap.add_argument("--sav", help="battery save to boot with (tools/debug/save.py cases)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--dump", action="store_true", help="also OUT/<scene>.vram.bin, .pal.bin, .oam.bin, .ppu.txt")
     a = ap.parse_args()
@@ -69,7 +70,7 @@ def main():
         t = time.time()
         r = subprocess.run(PY + [f"{SKILL}/scripts/emu.py", a.rom, "--out", str(d), "--script", "tools/debug/warp.lua",
                                  "--var", f"MULTI='{','.join(x[0] for x in part)}'", "--frames", "999999",
-                                 *(["--var", "DUMP=1"] if a.dump else [])],
+                                 *(["--sav", a.sav] if a.sav else []), *(["--var", "DUMP=1"] if a.dump else [])],
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         log = (d / "log.txt").read_text(encoding="utf-8") if (d / "log.txt").exists() else ""
         got = {ln.split()[1]: ln for ln in log.splitlines() if ln.startswith("MULTI ")}

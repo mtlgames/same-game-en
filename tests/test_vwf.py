@@ -65,7 +65,8 @@ def test_markers_fill_their_boxes():
 
 @pytest.mark.parametrize("text, box, message", [
     ("This line is much too long for it{stay}{nl}", "puzzle", "px wide, room for 72"),
-    ("Welcome back!{nl}", "puzzle", "room for 64"),
+    ("Tsume Game!{nl}", "puzzle", "room for 60"),  # 64 px: it touched the button mark (phase 8)
+    ("Tsume Game!{stay}{nl}", "puzzle", None),
     ("a{nl}b{nl}c{nl}d{nl}e{stay}{nl}", "puzzle", "5 lines"),
     ("Sure?{nl}{item}Yes{menu}{stay}{nl}", "editor", "starts with a space"),
     ("{nl}".join(["mmmmmmmm"] * 7) + "{stay}{nl}", "editor", None),

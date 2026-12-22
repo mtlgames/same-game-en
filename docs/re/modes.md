@@ -54,7 +54,7 @@ writing the next one to `$43`. `$42` = the previous mode.
 
 | Command | Does |
 |---|---|
-| `python -X utf8 tools/debug/tour.py [scene ...] [--rom R] [--out D] [--jobs N]` | quick look: many scenes per emulator, a shot each and contact sheets (all 64 in 1-3 minutes) |
+| `python -X utf8 tools/debug/tour.py [scene ...] [--rom R] [--out D] [--jobs N]` | quick look: many scenes per emulator, a shot each and contact sheets (all of them in 1-3 minutes); `--sav` boots with a battery save |
 | `python -X utf8 tools/debug/strings.py [--ids 0:3,7-9]` | string viewer: any of the 50 messages in the game's own box, one shot each |
 | `python -X utf8 tools/debug/save.py cases` / `show` / `edit` | battery-save editor (`save.md`) |
 | `python -X utf8 tools/debug/check.py [--resume]` | the phase-2 check: a cold boot, state and proof shot per scene in `work/states/`, all strings, the edited saves |
@@ -64,5 +64,10 @@ writing the next one to `$43`. `$42` = the previous mode.
 - Steps wait for an address, not a frame count, so longer English messages don't break them.
 - One scene by hand: `emu.py ROM --out D --script tools/debug/warp.lua --var "SCENE='sg_end'" --frames 1400`; it stops when
   the scene has settled. `--var EXPLORE=1` runs on, e.g. the whole staff roll with `--frames 12000 --shot-every 60`.
+- Editor scenes (`ed_*`) walk its menus from an empty save; `ed_save` places two pieces, clears them in the test play and
+  so reaches 「セーブする？」 the real way. The editor's board has 8 px cells: a 5-frame press of a direction moves two.
+- `sg_name_*` end a game with 123,456 points (`$0F2B`, 32 bits, set when the ranking check `$80:CB98` starts) and type a
+  name; the game writes it to the battery save. The number entry (`$81:AB40`) starts on its last digit.
+- `tools/debug/staff.lua` shoots all 29 staff pages; `tools/qa.py tour` runs everything for phase 8 (`docs/review.md`).
 - The string viewer draws every string where the screen's first message goes (x, y in `$0569/$056A`), including the ten
   that the game never shows (`text.md`): 0.26-0.31 are wider than the puzzle panel there, which is harmless.

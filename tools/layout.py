@@ -14,7 +14,7 @@ import msgfont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOXES = ROOT / "docs" / "boxes.tsv"
 LINES = {"goal": 4, "puzzle": 4, "editor": 7, "demo": 1}  # lines of 16 px that fit, measured (docs/re/text.md)
-WAIT_X = 64   # the blinking mark of a string that waits for a button, on its last line
+WAIT_X = 60   # a string that waits for a button: its blinking mark stands at 64 px on the last line, 4 px stay free
 RING = 64     # tile slots: more tiles than this in one string overwrite its first ones
 FILLER = "The quick brown fox jumps over the lazy dog. "
 CODE = re.compile(r"(\{\w+\})")

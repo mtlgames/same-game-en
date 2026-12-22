@@ -27,7 +27,8 @@ PROGRESS = 0x1AB7     # 16 puzzle sets: puzzles solved (0-49)
 MARK_AT, MARK = 0x0F, 0xA5
 CASES = {
     # 999999: the ranking has room for 6 digits, a 7th draws a wrong tile in the original too
-    "stress_names": dict(name=[33, 33, 33, 33], score=999999, progress=49, stages=10),
+    # 0x17 = W, the widest letter of the English alphabet (tbl/cells_en.tbl)
+    "stress_names": dict(name=[0x17] * 4, score=999999, progress=49, stages=10),
     "stress_low": dict(name=[0, 0, 0, 0], score=0, progress=0, stages=0),
     "stress_one": dict(name=[1, 0, 0, 0], score=1, progress=1, stages=1),
 }

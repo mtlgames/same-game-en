@@ -75,6 +75,12 @@ L.on_exec(0x80A772, 0x80A772, function()
   L.log("WARP " .. name .. " frame " .. L.frame)
 end)
 
+-- Text coverage (the skill's textcover.py): the address of every message the scene shows, taken at the start of the
+-- string's task, its pointer in $4A-$4C.
+L.on_exec(0x819CF9, 0x819CF9, function()
+  if phase == "warped" then L.log(string.format("TEXT %02X%02X%02X %s", peek(0x7E004C), peek(0x7E004B), peek(0x7E004A), name)) end
+end)
+
 local function run_steps()
   local s = scene.steps and scene.steps[step]
   if not s or not L.route_done() then return end

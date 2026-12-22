@@ -148,7 +148,8 @@ def encode_staff(entry, lang="en"):
     s, _ = text(entry, lang)
     if not STAFF_TEXT.fullmatch(s):
         raise TextError(f"{entry['id']}: the staff roll font has only A-Z, 0-9, space and ©: {s!r}")
-    x = max(entry["x"] + (len(entry["jp"]) - len(s)) // 2, 0)  # stays centred when the English is longer or shorter
+    # every line of the original is centred on the screen; one of another length is centred anew
+    x = entry["x"] if len(s) == len(entry["jp"]) else max((32 - len(s)) // 2, 0)
     if x + len(s) > 32:
         raise TextError(f"{entry['id']}: past the right edge of the screen: {s!r}")
     return bytes((entry["color"], x, entry["y"])) + s.replace("©", "@").encode("ascii") + b"\0"

@@ -72,8 +72,8 @@ use `$81:B9B6`, which restores the panel's rows 3-20.
 - A new tile starts at a line, a menu item and a colour change; so a colour change inside a word leaves a gap up to 7 px.
   Ink over a shadow takes the palette's colour 3, near white, as in the original: coloured words look patchy (no shown
   string has any).
-- `tools/layout.py` knows the boxes and is the lint: width per box in `docs/boxes.tsv`, lines per box, 64 px on the last
-  line of a string that waits (the ▼ stands at a fixed place), at most 64 tiles a string, items start with a space.
+- `tools/layout.py` knows the boxes and is the lint: width per box in `docs/boxes.tsv`, lines per box, 60 px on the last
+  line of a string that waits (the ▼ stands at 64 px, whatever the text), at most 64 tiles a string, items start with a space.
 - All panel strings are drawn at tile 21,7. The panel fits 72 px (12-13 letters) x 4 lines above the girl, 7 in the editor.
   The demo line is a ticker on a 256 px ring.
 - A message without English shows `[id] The quick brown fox...`; `build.py --marker` does so for all.
