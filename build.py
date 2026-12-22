@@ -24,14 +24,20 @@ OUT = ROOT / "build" / "samegame_en.sfc"
 MARKER = ROOT / "build" / "samegame_marker.sfc"
 
 
+def steps(original, script=None):
+    """({step: the ROM after it}, blocks, strings). Where each step may write: docs/re/writes.tsv."""
+    blocks, _ = rebuild.unpack(original)
+    text, strings = gametext.apply(original, script=script)
+    drawn, blocks = gfx.apply(text, blocks)
+    patched = engine.apply(drawn)
+    packed, _ = rebuild.pack(patched, blocks, strings)
+    return {"text": text, "gfx": drawn, "engine": patched, "pack": packed}, blocks, strings
+
+
 def build(out=OUT, script=None):
     """`script`: {file name: entries} instead of script/ (test builds)."""
     check_rom.check()
-    original = SRC.read_bytes()
-    blocks, _ = rebuild.unpack(original)
-    base, strings = gametext.apply(original, script=script)
-    base, blocks = gfx.apply(base, blocks)
-    rom, _ = rebuild.pack(engine.apply(base), blocks, strings)
+    rom = steps(SRC.read_bytes(), script)[0]["pack"]
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(rom)

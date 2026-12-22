@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check (not started). Last build (2026-12-23): everything in English, boots, all 64 scenes
-  work.
+- **Phase:** 8. QA in the emulator (not started). Last build (2026-12-23): sha1 f33c96ca, final text, smoke passes. The
+  64-scene tour passed on the build just before the last four text edits; the scenes of three of them were toured again.
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -34,11 +34,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
     stay (D5, D13). Seen in the emulator: all 64 scenes, all 50 strings, typing a name, the staff roll. The outside
     review found the Ura Game timer labels swapped (Fast/Slow); fixed, tested against the ROM's timer lengths, compared
     with the original on screen, text and story reviewed again (round 5).
-- **Next:** phase 7, insert, fit, check. The build already imports everything, so what is left is small:
-  - one open note in `docs/polish.md`; after a script edit run `tools/review.py text` and `story` again;
-  - `romdiff.py` with the allowed ranges (docs/re/map.md: blocks, free space, frames 062F0-07000, the patched code bytes
-    in `gfx.py`) as part of `tools/check.py`, then set the phase's check in status.json.
-- **For phase 8:** a typed name was seen in its box, not yet in the saved ranking (the warp starts with a score of its own):
+  - Phase 7, insert, fit, check (2026-12-23): check `tools/insert_check.py` (8 s, no emulator). `tests/test_insert.py`
+    holds each build step to its ranges in `docs/re/writes.tsv` and reads every block, frame, string, name and staff
+    line back through the finished ROM's own pointers; eight kinds of deliberate damage were all caught. Polish list
+    empty; five lines improved, text and story reviewed again (rounds 6 and 7, approved).
+- **Next:** phase 8, QA in the emulator: a full tour of the final build (`tools/debug/tour.py`, `strings.py`), contact
+  sheets through `qa_gate.py init` and the review agent (`vqa.py`), stress saves, `inkbox.py`, `textcover.py`; set the
+  phase's check in status.json. After any script edit run `tools/review.py text` and `story` again.
+- **For phase 8:** the staff roll page "MUSIC AND ARRANGEMENT" (s18) is new and not yet seen on screen. A typed name was seen in its box, not yet in the saved ranking (the warp starts with a score of its own):
   play a short game with a ranking score (`tools/routes/ranking.txt`), then look at the table after a reset.
   The Ura Game timer's fourth value, "Off", has not been seen on screen either: `ura_rules` with Right pressed 3 times.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).

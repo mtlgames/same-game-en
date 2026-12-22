@@ -419,7 +419,7 @@
    "id": "err.controller",
    "row": 25,
    "jp": "コントローラーの接続が異常です。",
-   "en": "The controllers are not\nconnected correctly."
+   "en": "There is a problem with the\ncontroller connection."
   },
   {
    "id": "err.memory",

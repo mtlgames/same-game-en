@@ -1,0 +1,46 @@
+# Where each step of build.py may write (file offsets, hex, inclusive). tests/test_insert.py holds the build to it.
+# Not listed, because the test takes them from the original ROM: for pack, the 125 LZ blocks and their pointers; for
+# gfx, the old sprite frames that only a redrawn entry of the frame tables below used.
+# writer	range	what
+text	2B32D-2B46C	default ranking names, 40 records
+text	2CBD6-2D0C5	staff roll: page pointers and pages
+text	2E030-2E3FF	staff roll pages that outgrew their place (free space)
+text	29082	address of the last staff roll page, low byte
+text	29086	... middle byte
+text	2908A	... bank
+gfx	062F0-06FFF	new sprite frames (free space)
+gfx	01621-01642	frame table 1621, entries 0-16: pause window
+gfx	01CDB-01CFA	frame table 1CC5, entries 11-26: level select, buttons, round end
+gfx	02F79-02F84	frame table 2F61, entries 12-17: puzzle cards
+gfx	0378E-03793	frame table 378A, entries 2-4: COM plates
+gfx	2A683	main menu, highlight: first column (LDA # operands from here to 2A739)
+gfx	2A698	main menu, highlight: first column
+gfx	2A6AF	main menu, highlight: width
+gfx	2A6BE	main menu, highlight: column
+gfx	2A6C5	main menu, highlight: width
+gfx	2A6D4	main menu, highlight: column
+gfx	2A739	main menu: the cursor's x
+gfx	2A873-2A8B4	name entry: voicing table
+gfx	2A8B5-2A8F6	name entry: keyboard
+gfx	51FE6-52015	Ura Game rules: tile quads of the timer values
+engine	1F5A0-1F9FF	new code (free space)
+engine	3E000-3EB6F	message font and widths
+engine	19C9F-19CA1	hook: start of a string (STZ $0568)
+engine	19D49-19D4B	hook: draw a character (LDA $CE, SEC)
+engine	19DBB	frames between two letters
+engine	19DC3	typing sound: lowest code
+engine	19DCB	typing sound: silent code
+engine	19F4B	digits of numbers
+engine	19F4F	digits of numbers
+engine	19F77	digits of numbers
+pack	37800-3BFFF	message strings, may grow to the end of the bank's free space
+pack	07000-07FFF	free space for moved blocks
+pack	0EB10-0FF9F	free space for moved blocks
+pack	10000-17FFF	free space for moved blocks
+pack	1FA00-27FFF	free space for moved blocks
+pack	2E400-377FF	free space for moved blocks
+pack	3F060-3FFFF	free space for moved blocks
+pack	731B0-7FFFF	free space for moved blocks
+pack	9E1B0-9FFFF	free space for moved blocks
+pack	F6A60-FFFFF	free space for moved blocks
+pack	0FFDC-0FFDF	header checksum

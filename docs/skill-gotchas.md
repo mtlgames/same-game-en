@@ -55,3 +55,7 @@
   text review, because the English matches the wrong `jp`. Compare each such scene on both ROMs, or test against the ROM.
 - translation.md (Story pass): `qa_gate.py verdict` before `init` on the new chapter gives a stale verdict, and the same
   verdict line written again stays stale (`.mtimes` keeps the first-seen time by content). Run `init` first.
+- pipeline.md (Checks, romdiff.py): one flat list of allowed ranges can't see a repacker overwriting a block inside its
+  own range. Diff step by step (text, graphics, engine, pack) with a list per step, demand that no two lists share a
+  byte, and read every block, frame and string back through the built ROM's own pointers. Flip one byte per kind of data
+  to prove the test notices.

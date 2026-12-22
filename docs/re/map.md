@@ -49,6 +49,10 @@ LZSS, decoder `$80:A5BA` (init) and `$80:A5E3` (next byte):
   group 0 when they no longer fit before the table of groups, whose address is fixed in code.
 - `tools/debug/moved.py`: all 64 debug scenes are pixel-identical to the original with every block and string moved and
   random bytes in the old places and the unused free space. So no pointer is missing, and no scene reads those bytes.
+- `docs/re/writes.tsv` lists where each step of `build.py` may write; `tests/test_insert.py` compares step by step with
+  the skill's `romdiff.py`, then follows every block, frame and text pointer in the finished ROM. A new code patch or
+  redrawn frame needs its line there. One change sits in no table above: 51FE6-52015, raw tile numbers of the Ura Game
+  timer values between two blocks.
 - Boards and colour cycling depend on the frame a load or text ends. A different shot with another random board is a
   timing change, not broken data: compare the tiles, not the layout.
 

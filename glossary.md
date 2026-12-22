@@ -53,4 +53,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   Five" and "Left" beside the game's name.
 - 2.03 ひとりで / みんなで / じっくりさめがめ: "Play it ..." three times stands for the repeated さめがめ, which is too wide.
 - Default ranking names spell a sentence over five rows of 4 cells, as in Japanese: "Easy Same Game Top Five".
-  マニアック splits one word over two rows like the original's すぺしゃ/るだよー: "Spec" / "ial!".
+  マニアック splits one word over two rows like the original's すぺしゃ/るだよー: "Spec" / "ial!", then "The Top Five" and
+  "Very Few Left".
+- Settled after several reviews, don't raise again: "Choose Sound!" (option.head), "new star" (2.02), plain "Score" on the
+  puzzle board (board.score).
