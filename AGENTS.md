@@ -17,7 +17,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Insert:   `python -X utf8 tools/insert_check.py` (phase-7 check, no emulator unless a box shot is missing: all tests, reviews current, boxes, polish list); a new place the build writes to needs a line in `docs/re/writes.tsv`
 - QA:       `python -X utf8 tools/qa.py tour` (every screen, in the background; `--rom "rom/Same Game (Japan).sfc" --name jp` for the original), `... manifest`, reviews (`docs/review.md`), `... check` (phase-8 check)
 - Graphics: `tools/gfx.py` (what is drawn), `tools/art.py` (import), `tools/letters.py` (sheets in `font/`), `tools/ppu.py` (layers of a `tour.py --dump`)
-- Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y [--force]` (phase-9 check: every gate, then patch, re-apply, zip in `release/`; the zip's README is `docs/zip/README.txt`; never publish without the user)
+- Playtest: `docs/playtester-brief.md`, reports in `docs/bugs.md`; `--script tools/debug/pad2.lua` = a second player on the Ura Game board
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths

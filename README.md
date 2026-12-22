@@ -13,13 +13,29 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Messages: puzzle mode, puzzle editor, title demo | Translated |
+| Menus, options, versus rules, pause windows, rankings | Translated |
+| Graphics with text: headings, buttons, puzzle cards, wallpapers, error screens | Translated |
+| Name entry | Translated (the kana keyboard now has Latin letters) |
+| Default ranking names, staff roll | Translated |
+| Title logo | The two large kanji stay in Japanese (no official English logo); SAME / GAME is added beside them |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: names in a battery save of the Japanese game show as other letters (scores and solved puzzles are not
+affected); memory packs with extra pieces and puzzles are untested, and any lettering they carry stays Japanese. See
+[Issues](../../issues).
+
+## Base ROM
+
+Apply the patch to `Same Game (Japan).sfc` (No-Intro name), 1,048,576 bytes, no copier header:
+
+| Hash | Value |
+|---|---|
+| CRC32 | `133E1C5B` |
+| MD5 | `35a61b2ec6e63d16799c09e1957fcdb4` |
+| SHA-1 | `a6ad0f89c3e75327d70aa0f0239c7b06f151e0a4` |
+
+The patch is BPS (Flips, beat or RomPatcher.js); the patched ROM's size and hashes are in the release README. Tested in
+MesenCE (build qa-3) only, not on a real console. Start from a cold boot, not from an old savestate.
 
 ## What's here
 

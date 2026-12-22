@@ -1,0 +1,3 @@
+# Japanese that stays in the build, for tools/release.py (jp_left.py --known): file offset, reason
+0ABF7 さめがめＲＯＭ！ signature the code compares with a ROM pack, never shown (tools/gametext.py NOT_TEXT)
+0AC07 さめがめデータ！ signature the code compares with a data pack, never shown

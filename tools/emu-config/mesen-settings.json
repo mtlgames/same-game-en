@@ -11,6 +11,9 @@
   "Snes": {
     "Port1": {
       "Type": "SnesController"
+    },
+    "Port2": {
+      "Type": "SnesController"
     }
   },
   "ConfigUpgrade": 1

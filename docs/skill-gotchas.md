@@ -72,3 +72,10 @@
   every word in the field, since the original's equally long words hide that it was centred.
 - emulator-qa.md (Debug tool): never rebuild while a warp check is running on `build/`: emulators started later load the
   new ROM, so one run mixes two builds.
+- emulator-qa.md (Agent playtest): `play.py` has no second pad. A Lua script with `emu.setInput(buttons, 1)` plays one, but
+  only with `"Port2": {"Type": "SnesController"}` in Mesen's settings.json (`emu.py` sets up port 1 only), and it must keep
+  its hands off outside the board (exec hook on the board's loop), or it moves the menu cursor too.
+- pipeline.md (Release): the template's `.gitignore` line `release/` matches at any depth, so a zip README kept in
+  `docs/release/` is silently never committed.
+- pipeline.md (Release): `jp_left.py --tbl` over an engine whose English codes reuse the kana byte values reports the English
+  as Japanese; with `--orig` (unchanged bytes only) the scan is exact.

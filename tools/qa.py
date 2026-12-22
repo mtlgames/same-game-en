@@ -3,6 +3,7 @@
     python -X utf8 tools/qa.py tour [--rom R --name jp]   every screen of the game, into work/qa/runs_en and work/qa/tour
     python -X utf8 tools/qa.py sheets [--name jp]         only the review sheets again, from the last tour's shots
     python -X utf8 tools/qa.py manifest             review sheets -> work/qa/manifest.tsv, chunks for the reviewers
+                                                    (--new-round: all sheets again, for a release candidate)
     python -X utf8 tools/qa.py check                      the phase-8 check (builds, smoke test, all gates)
 
 `tour` runs all debug scenes, all 50 messages, all 29 staff pages, the stress saves and a typed name after a restart.
@@ -152,11 +153,11 @@ def gate(*args):
     return PY + [f"{SKILL}/scripts/qa_gate.py", *args]
 
 
-def manifest():
+def manifest(new_round=False):
     chunks = QA / "chunks"
     shutil.rmtree(chunks, ignore_errors=True)
-    subprocess.run(gate("init", "work/qa/manifest.tsv", "work/qa/tour", "--glob", "*.png", "--build", BUILD),
-                   cwd=ROOT, check=True)
+    subprocess.run(gate("init", "work/qa/manifest.tsv", "work/qa/tour", "--glob", "*.png", "--build", BUILD,
+                        *(["--new-round"] if new_round else [])), cwd=ROOT, check=True)
     subprocess.run(gate("todo", "work/qa/manifest.tsv", "work/qa/verdicts", "--size", "32", "--out-dir", str(chunks)),
                    cwd=ROOT, check=True)
     return 0
@@ -212,12 +213,15 @@ def main():
     ap.add_argument("cmd", choices=["tour", "sheets", "manifest", "check", "listed", "centred"])
     ap.add_argument("--rom", default=BUILD)
     ap.add_argument("--name", default="en", help="tour: en = work/qa/tour, else work/qa/tour_<name>")
+    ap.add_argument("--new-round", action="store_true", help="manifest: every sheet needs a fresh verdict")
     a = ap.parse_args()
     if a.cmd == "tour":
         return do_tour(a.rom, a.name)
+    if a.cmd == "manifest":
+        return manifest(a.new_round)
     if a.cmd == "sheets":
         return make_sheets(a.name)
-    return {"manifest": manifest, "check": check, "listed": listed, "centred": centred}[a.cmd]()
+    return {"check": check, "listed": listed, "centred": centred}[a.cmd]()
 
 
 if __name__ == "__main__":
