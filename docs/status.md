@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract (not started). Last build: unpacked and repacked, identical to the original ROM (2026-12-23).
+- **Phase:** 5. Engine spike and marker build (not started). Last build: text from `script/` (still all Japanese) and
+  repacked graphics, identical to the original ROM (2026-12-23).
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -19,10 +20,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
     with all pointers to the original ROM; that command is the check, `build.py` uses it. The packer copies the
     developers' choices byte for byte (`map.md`), so unedited blocks never change. `tools/debug/moved.py`: all 64 scenes
     look identical with every block and string moved to free space. Not covered, still raw bytes: sprite frame tables,
-    palettes, staff roll pages, default ranking names, the message font.
-- **Next:** phase 4, extract: strings to a text format in `script/` with a table in `tbl/` (`tools/dump_text.py` has the
-  character table and decodes all 50; `rebuild.pack_text` writes them), plus the staff roll and the default ranking
-  names (`text.md`, "Other text that is not graphics"). Roundtrip and coverage tests.
+    palettes, the message font.
+  - Phase 4, extract (2026-12-23): `script/messages.json` (50), `staff.json` (68 lines, 29 pages), `ranking.json` (40
+    names); tables `tbl/jp.tbl`, `tbl/cells.tbl`; check `tools/gametext.py` (roundtrip, coverage, no other text in the
+    ROM); tests `tests/test_text.py`. `build.py` writes `en` where it is filled in, else the Japanese. The name-entry
+    keyboard and its voicing tables are found (`text.md`).
+- **Next:** phase 5, engine spike and marker build:
+  - message font: draw lowercase and Latin punctuation, then make `tbl/en.tbl` (`gametext.encode_message` loads it as
+    soon as an entry has `en`; `tbl/cells_en.tbl` likewise for ranking names); decide fixed 8 px or narrower, and mind
+    the 64-glyph ring (`text.md`, Drawing);
+  - name entry: decide the English alphabet (cells, keyboard table, map 4CFB6) before the default names;
+  - marker build over all 50 strings, then measure each `box` group in `messages.json` (goal, puzzle, editor, demo;
+    `never_shown` needs none) and set the phase's `boxes.py` check. The `box` names are by caller, not measured yet.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Put many shots or probes into one run (`tour.py` does), start runs in the background, and never wrap `emu.py` in
   `timeout`: the wait counts, and the run dies before it starts.

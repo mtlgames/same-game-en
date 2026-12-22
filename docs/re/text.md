@@ -1,7 +1,9 @@
-# Message engine (real strings)
+# Text
 
-Only 50 strings are real text; everything else on screen is drawn as graphics (`graphics.md`). `python -X utf8
-tools/dump_text.py` prints them all and exits 1 on an unknown code or an uncovered byte.
+The 50 strings of the message engine, the staff roll and the default ranking names are the only text; everything else on
+screen is drawn as graphics (`graphics.md`). All three are in `script/*.json` (fields: `tools/gametext.py`), with the
+tables in `tbl/`. `python -X utf8 tools/gametext.py` checks them against the ROM: roundtrip, coverage of the three areas,
+and no other run in the code banks or unpacked blocks that reads as ASCII or Shift-JIS text, except the listed `NOT_TEXT`.
 
 ## Where - verified (dump_text.py: 0 unknown codes, every byte of 0x37800-0x37CDE covered)
 
@@ -34,6 +36,10 @@ Code - 0x20 = glyph number.
 There is **no lowercase** and no Latin punctuation: phase 5 draws those glyphs (0x26-0x9D is free once no kana is left).
 
 ## Control codes (jump table `$81:9E05`) - none takes an argument (verified from the handlers)
+
+Names in the script (`tbl/jp.tbl`): 01 `{nl}`, 05-07 `{pal0}` `{pal1}` `{pal4}`, 08 `{item}`, 09 `{menu}`, 0B `{stay}`, 0E
+`{instant}`, 10 `{num2}`, 11 `{num5}`, 12 `{cheer}`; 03 and 04 are part of the voiced kana. `{stay}` ends the string, so the
+`{nl}` after it does nothing.
 
 | Code | Effect | State |
 |---|---|---|
@@ -75,13 +81,21 @@ The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, so the puzzle
 
 ## Other text that is not graphics
 
-- **Staff roll** - verified by decoding: ASCII capitals, already English/romaji. Page list 0x2CBD6 (16-bit, bank `$82`,
-  ends with 0) to pages at 0x2CC10-0x2D0C5: lines `[00 or 01][x][y]` ASCII `00`, page ends with `FF`. Font: tile block
-  `64516`. Typos of the original ("EXECTIVE PRODUCER") are worth a look in phase 6.
-- **Default ranking names** - verified (the decoded names match the ranking screen, route `ranking.txt`): `$82:B32D`, 40 records of `[4 font cells][score:32]`, copied to SRAM
-  `$30:6030`. Cell number = 16x16 cell in tile blocks `4A0B6` + `4B997` (0 = blank, 1 = あ, 2 = い ...). Each table of 5
-  spells a line, e.g. かんたん/さめがめ/とくてん/とっぷご/でーた (easy Same Game score top-five data). The maniac one
-  has すぺしゃ/るだよー ("it's special!") across two rows. English needs the name-entry alphabet first (`graphics.md`).
+- **Staff roll** - verified (roundtrip): ASCII capitals, already English/romaji. Page list 0x2CBD6 (28 x 16-bit, bank
+  `$82`, ends with 0), pages at 0x2CC10-0x2D0C5: lines `[00 or 01][x][y]` ASCII `00`, page ends with `FF`. The 29th page
+  (PRESENTED BY HUDSON SOFT) is not in the list: its address is in code (`LDA #` at 0x29081, 0x29085, 0x29089). Font:
+  tile block `64516` with A-Z, 0-9 and © (written `@`); `$82:929C` draws anything else blank and small letters as
+  capitals. The original's typo "EXECTIVE PRODUCER" is worth a look in phase 6. The area is full, so longer pages go to
+  0x2E030 (`gametext.write_staff`). `$1CD4` points to a second list, in a memory pack (guess: nothing in the ROM fills it).
+- **Default ranking names** - verified (roundtrip; the names match the ranking screen, route `ranking.txt`): `$82:B32D`,
+  40 records of `[score:32][4 font cells]`, copied to SRAM `$30:6030`. Cell number = 16x16 cell in tile blocks `4A0B6` +
+  `4B997`, table `tbl/cells.tbl`: tile = (n / 8) * 32 + (n % 8) * 2, plus 1, 16 and 17. Each table of 5 spells a line,
+  e.g. かんたん/さめがめ/とくてん/とっぷご/でーた (easy Same Game score top-five data). The maniac one has
+  すぺしゃ/るだよー ("it's special!") across two rows. English needs the name-entry alphabet first (`graphics.md`).
+- **Name-entry keyboard** - verified (code): `$82:A8B5`, 6 rows of 11 cell numbers (0 = no key, 32/33 = ゛゜, 38 = 終);
+  `$82:ACB0` adds the row's start (`$82:A86D`, row `$08FA`) and the column (`$08F9`). `$82:ACE4` puts the cell in
+  `$7F:6B25` + `$08FB` (4 at most). The ゛ key turns a cell into the one at `$82:A8F7` + cell, ゜ at `$82:A949` + cell
+  (`$82:AD09`). The map 4CFB6 draws the same grid, so change both.
 - **Signatures, not text - never translate:** 0xAC4A `SameGame UraGame TsumeGame Data` (verified: `$80:AC29` compares
   its first 16 bytes with a memory pack). Guesses from their wording and place, leave them alone too: 0xABF7
   `さめがめＲＯＭ！` and 0xAC07 `さめがめデータ！SAME GAME DATA` (Shift-JIS), 0x1AE03 `tsumegame stage data   Ver 0.00`,

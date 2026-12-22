@@ -11,13 +11,14 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Scenes:   `python -X utf8 tools/debug/tour.py [scene ...]` (any screen from a cold boot, shots + sheets in `work/qa/tour/`; `--list` names them), `tools/debug/strings.py --ids 0:3,7-9` (any message in the game's own box), `tools/debug/save.py` (save editor). Details: `docs/re/modes.md`
 - States:   `python -X utf8 tools/debug/check.py` (phase-2 check: a cold boot, state and proof shot per scene in `work/states/`, all strings, edited saves; slow, run it in the background; `--resume` after a killed run)
 - Identity: `python -X utf8 tools/rebuild.py` (phase-3 check: unpack + repack = the original ROM); after a change to it, `python -X utf8 tools/debug/moved.py` (all blocks moved, 64 scenes compared with the original; run it in the background)
+- Text:     `python -X utf8 tools/gametext.py` (phase-4 check: script/ against the ROM, roundtrip + coverage); `... dump` rewrites `jp`, keeps `en`
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Same Game (Japan).sfc` (HiROM + FastROM, 1 MiB, 8 KiB battery SRAM, no copier header; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
 - Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork, release `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Also `tools/asar/`, `tools/flips/`; versions in each `SOURCE.txt`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/` (format set in phase 4). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/*.json` (`jp` from the ROM, `en` ours; format in `tools/gametext.py`). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

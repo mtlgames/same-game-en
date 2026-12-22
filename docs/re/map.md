@@ -22,7 +22,7 @@ address & 0x3FFFFF.
 ## Free-space candidates (runs of 0xFF; filled with noise except 3EB70-3F000 and the end of 37CDF-3C000: 64 scenes unchanged)
 
 062EF-08000, 0EB05-0FFA0, 10000-18000, 1F59A-28000, 2E02E-37800, 37CDF-3C000, 3EB70-3F000 (0x00), 3F058-40000,
-731B0-80000, 9E1A3-A0000, F6A60-100000. About 200 KiB, so no expansion should be needed. The lower half of each bank is
+731B0-80000, 9E1A3-A0000, F6A60-100000. In use by the build: 2E030-2E400 (longer staff roll pages). About 200 KiB, so no expansion should be needed. The lower half of each bank is
 only reachable as `$C0-$CF:0000-7FFF`.
 
 ## Compression - verified (`tools/lz.py`; all 125 blocks unpack and pack back to the same bytes)

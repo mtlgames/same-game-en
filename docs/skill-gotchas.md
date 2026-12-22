@@ -31,5 +31,9 @@
   lengths agree, the packer's state doesn't depend on the positions it chose.
 - pipeline.md (Recon): with a byte-exact packer, "packs to the same bytes" is the best test for a real block. It threw
   out 8 of 133 blocks that the pointer and end-offset rules had accepted.
+- pipeline.md (Extract): a credits roll's page list ended one page early: the last page ("PRESENTED BY ...") had its
+  address as immediates in code. Only the byte coverage of the whole area showed it.
+- pipeline.md (Extract): `tbl.py` handles a prefix voicing mark (`03` + か = が) with two-byte keys (`0336=が`) beside a
+  `03={dakuten}` control entry for the odd case: roundtrip exact, and the script reads as normal kana.
 - setup.md: the template's `.gitignore` has `tools/*/` without `!tools/emu-config/`, so the committed emulator settings
   are ignored until that line is added.

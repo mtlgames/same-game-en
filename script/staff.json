@@ -1,0 +1,548 @@
+{
+ "entries": [
+  {
+   "id": "s01.1",
+   "color": 0,
+   "x": 13,
+   "y": 4,
+   "jp": "STAFF",
+   "en": ""
+  },
+  {
+   "id": "s01.2",
+   "color": 1,
+   "x": 6,
+   "y": 8,
+   "jp": "SAMEGAME PROJECT TEAM",
+   "en": ""
+  },
+  {
+   "id": "s02.1",
+   "color": 0,
+   "x": 10,
+   "y": 4,
+   "jp": "GAME DESIGN",
+   "en": ""
+  },
+  {
+   "id": "s02.2",
+   "color": 1,
+   "x": 8,
+   "y": 8,
+   "jp": "FUJIWARA SHIGEKI",
+   "en": ""
+  },
+  {
+   "id": "s03.1",
+   "color": 0,
+   "x": 10,
+   "y": 4,
+   "jp": "GAME DESIGN",
+   "en": ""
+  },
+  {
+   "id": "s03.2",
+   "color": 1,
+   "x": 10,
+   "y": 8,
+   "jp": "YASUDA KEIGO",
+   "en": ""
+  },
+  {
+   "id": "s03.3",
+   "color": 1,
+   "x": 10,
+   "y": 10,
+   "jp": "SASAKI SHIN",
+   "en": ""
+  },
+  {
+   "id": "s04.1",
+   "color": 0,
+   "x": 1,
+   "y": 4,
+   "jp": "SAMEGAME ORIGINAL GAME DESIGN",
+   "en": ""
+  },
+  {
+   "id": "s04.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "KYOTO 1992",
+   "en": ""
+  },
+  {
+   "id": "s05.1",
+   "color": 0,
+   "x": 1,
+   "y": 4,
+   "jp": "TSUMEGAME ORIGINAL GAME DESIGN",
+   "en": ""
+  },
+  {
+   "id": "s05.2",
+   "color": 1,
+   "x": 7,
+   "y": 8,
+   "jp": "TAKAHASHI KEN 1993",
+   "en": ""
+  },
+  {
+   "id": "s06.1",
+   "color": 0,
+   "x": 11,
+   "y": 4,
+   "jp": "PROGRAMMER",
+   "en": ""
+  },
+  {
+   "id": "s06.2",
+   "color": 1,
+   "x": 8,
+   "y": 8,
+   "jp": "KOSAKA YASUHIRO",
+   "en": ""
+  },
+  {
+   "id": "s07.1",
+   "color": 0,
+   "x": 11,
+   "y": 4,
+   "jp": "PROGRAMMER",
+   "en": ""
+  },
+  {
+   "id": "s07.2",
+   "color": 1,
+   "x": 10,
+   "y": 8,
+   "jp": "NAGATA ATSUO",
+   "en": ""
+  },
+  {
+   "id": "s08.1",
+   "color": 0,
+   "x": 11,
+   "y": 4,
+   "jp": "PROGRAMMER",
+   "en": ""
+  },
+  {
+   "id": "s08.2",
+   "color": 1,
+   "x": 6,
+   "y": 8,
+   "jp": "TAKASHIMA TETSUHARU",
+   "en": ""
+  },
+  {
+   "id": "s09.1",
+   "color": 0,
+   "x": 7,
+   "y": 4,
+   "jp": "CHARACTER DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s09.2",
+   "color": 1,
+   "x": 10,
+   "y": 8,
+   "jp": "MIZUNO SYOUJI",
+   "en": ""
+  },
+  {
+   "id": "s09.3",
+   "color": 1,
+   "x": 10,
+   "y": 10,
+   "jp": "YOSHIMI NAOTO",
+   "en": ""
+  },
+  {
+   "id": "s10.1",
+   "color": 0,
+   "x": 7,
+   "y": 4,
+   "jp": "CHARACTER DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s10.2",
+   "color": 1,
+   "x": 13,
+   "y": 8,
+   "jp": "COCKPIT",
+   "en": ""
+  },
+  {
+   "id": "s10.3",
+   "color": 1,
+   "x": 8,
+   "y": 10,
+   "jp": "NATSUME KUNIHIKO",
+   "en": ""
+  },
+  {
+   "id": "s11.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s11.2",
+   "color": 1,
+   "x": 9,
+   "y": 8,
+   "jp": "SHIMODA KAZUE",
+   "en": ""
+  },
+  {
+   "id": "s11.3",
+   "color": 1,
+   "x": 10,
+   "y": 10,
+   "jp": "IHARA AKEMI",
+   "en": ""
+  },
+  {
+   "id": "s12.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s12.2",
+   "color": 1,
+   "x": 9,
+   "y": 8,
+   "jp": "KAKUTANI MIKA",
+   "en": ""
+  },
+  {
+   "id": "s12.3",
+   "color": 1,
+   "x": 11,
+   "y": 10,
+   "jp": "NITTA MIHO",
+   "en": ""
+  },
+  {
+   "id": "s13.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s13.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "YUTAKANPEI",
+   "en": ""
+  },
+  {
+   "id": "s13.3",
+   "color": 1,
+   "x": 9,
+   "y": 10,
+   "jp": "MATSUURA KOJI",
+   "en": ""
+  },
+  {
+   "id": "s14.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s14.2",
+   "color": 1,
+   "x": 9,
+   "y": 8,
+   "jp": "URITA TOMOAKI",
+   "en": ""
+  },
+  {
+   "id": "s14.3",
+   "color": 1,
+   "x": 8,
+   "y": 10,
+   "jp": "OGASAWARA HIRONO",
+   "en": ""
+  },
+  {
+   "id": "s15.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s15.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "NONAKINPEI",
+   "en": ""
+  },
+  {
+   "id": "s16.1",
+   "color": 0,
+   "x": 10,
+   "y": 4,
+   "jp": "CG DESIGNER",
+   "en": ""
+  },
+  {
+   "id": "s16.2",
+   "color": 1,
+   "x": 8,
+   "y": 8,
+   "jp": "TAKIYAMA HITOSHI",
+   "en": ""
+  },
+  {
+   "id": "s16.3",
+   "color": 1,
+   "x": 7,
+   "y": 10,
+   "jp": "SEKIJIMA TOSHIHUMI",
+   "en": ""
+  },
+  {
+   "id": "s17.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "MUSIC COMPOSER",
+   "en": ""
+  },
+  {
+   "id": "s17.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "DAN KOUSAKU",
+   "en": ""
+  },
+  {
+   "id": "s18.1",
+   "color": 0,
+   "x": 3,
+   "y": 4,
+   "jp": "MUSIC COMPOSE AND ARRANGE",
+   "en": ""
+  },
+  {
+   "id": "s18.2",
+   "color": 1,
+   "x": 9,
+   "y": 8,
+   "jp": "JOE DOWN STUDIO",
+   "en": ""
+  },
+  {
+   "id": "s19.1",
+   "color": 0,
+   "x": 8,
+   "y": 4,
+   "jp": "SOUND PROGRAMMER",
+   "en": ""
+  },
+  {
+   "id": "s19.2",
+   "color": 1,
+   "x": 8,
+   "y": 8,
+   "jp": "FURUYA HIROMICHI",
+   "en": ""
+  },
+  {
+   "id": "s20.1",
+   "color": 0,
+   "x": 8,
+   "y": 4,
+   "jp": "SOUND PROGRAMMER",
+   "en": ""
+  },
+  {
+   "id": "s20.2",
+   "color": 1,
+   "x": 7,
+   "y": 8,
+   "jp": "SAWAGUCHI KAZUHIKO",
+   "en": ""
+  },
+  {
+   "id": "s21.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "DIRECTOR",
+   "en": ""
+  },
+  {
+   "id": "s21.2",
+   "color": 1,
+   "x": 8,
+   "y": 8,
+   "jp": "ISHIKAWA MASAKO",
+   "en": ""
+  },
+  {
+   "id": "s21.3",
+   "color": 1,
+   "x": 8,
+   "y": 10,
+   "jp": "BOMBER FUJIWARA",
+   "en": ""
+  },
+  {
+   "id": "s22.1",
+   "color": 0,
+   "x": 12,
+   "y": 4,
+   "jp": "PRODUCER",
+   "en": ""
+  },
+  {
+   "id": "s22.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "IMAI TAKEO",
+   "en": ""
+  },
+  {
+   "id": "s22.3",
+   "color": 1,
+   "x": 9,
+   "y": 10,
+   "jp": "KIMOTO HITOSHI",
+   "en": ""
+  },
+  {
+   "id": "s23.1",
+   "color": 0,
+   "x": 7,
+   "y": 4,
+   "jp": "EXECTIVE PRODUCER",
+   "en": ""
+  },
+  {
+   "id": "s23.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "KUDOU YUJI",
+   "en": ""
+  },
+  {
+   "id": "s24.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "ADVERTISEMENT",
+   "en": ""
+  },
+  {
+   "id": "s24.2",
+   "color": 1,
+   "x": 10,
+   "y": 8,
+   "jp": "SATOU TOORU",
+   "en": ""
+  },
+  {
+   "id": "s24.3",
+   "color": 1,
+   "x": 9,
+   "y": 10,
+   "jp": "MITANI HARUKI",
+   "en": ""
+  },
+  {
+   "id": "s25.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "SPECIAL THANKS",
+   "en": ""
+  },
+  {
+   "id": "s25.2",
+   "color": 1,
+   "x": 12,
+   "y": 8,
+   "jp": "MORISUKE",
+   "en": ""
+  },
+  {
+   "id": "s26.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "SPECIAL THANKS",
+   "en": ""
+  },
+  {
+   "id": "s26.2",
+   "color": 1,
+   "x": 12,
+   "y": 8,
+   "jp": "© AMCCUS",
+   "en": ""
+  },
+  {
+   "id": "s27.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "SPECIAL THANKS",
+   "en": ""
+  },
+  {
+   "id": "s27.2",
+   "color": 1,
+   "x": 11,
+   "y": 8,
+   "jp": "© BIRTHDAY",
+   "en": ""
+  },
+  {
+   "id": "s28.1",
+   "color": 0,
+   "x": 9,
+   "y": 4,
+   "jp": "SPECIAL THANKS",
+   "en": ""
+  },
+  {
+   "id": "s28.2",
+   "color": 1,
+   "x": 13,
+   "y": 8,
+   "jp": "© RED",
+   "en": ""
+  },
+  {
+   "id": "s29.1",
+   "color": 0,
+   "x": 4,
+   "y": 4,
+   "jp": "PRESENTED BY HUDSON SOFT",
+   "en": ""
+  }
+ ]
+}
