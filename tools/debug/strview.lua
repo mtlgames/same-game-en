@@ -50,6 +50,13 @@ L.on_frame(function(n)
   if how and n - at >= 12 then
     ready, started = false, 0
     L.shot(string.format("s%d_%02d.png", GROUP, ids[idx]))
+    -- what is on the text layer: origin in tiles, map (word 0400-07FF), the 64 slots (word 5800-5BFF)
+    local f = io.open(string.format("%ss%d_%02d.vram", OUT, GROUP, ids[idx]), "wb")
+    local bytes = { string.char(peek(0x7E0569), peek(0x7E056A)) }
+    for _, r in ipairs({ { 0x0800, 0x0FFF }, { 0xB000, 0xB7FF } }) do
+      for a = r[1], r[2] do bytes[#bytes + 1] = string.char(emu.read(a, emu.memType.snesVideoRam)) end
+    end
+    f:write(table.concat(bytes)); f:close()
     L.log(string.format("STRING %d %d %d %s", GROUP, ids[idx], at - t0, how))
     idx = idx + 1
     if not ids[idx] then L.stop() return end

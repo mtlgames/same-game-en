@@ -22,8 +22,8 @@ import lz
 
 CODE = ((0x8000, 0xEB05), (0x18000, 0x1F59A), (0x28000, 0x2E02E))  # code and tables: the only places with pointers
 # Runs of 0xFF (docs/re/map.md). C3:7CDF-BFFF is left for the strings, whose pointers are 16-bit, and 2E030-2E400 for
-# staff roll pages (gametext.STAFF_MORE).
-FREE = ((0x062F0, 0x08000), (0x0EB10, 0x0FFA0), (0x10000, 0x18000), (0x1F5A0, 0x28000), (0x2E400, 0x37800),
+# staff roll pages (gametext.STAFF_MORE), 1F5A0-1FA00 for the engine patch (engine.CODE).
+FREE = ((0x062F0, 0x08000), (0x0EB10, 0x0FFA0), (0x10000, 0x18000), (0x1FA00, 0x28000), (0x2E400, 0x37800),
         (0x3F060, 0x40000), (0x731B0, 0x80000), (0x9E1B0, 0xA0000), (0xF6A60, 0x100000))
 TEXT = dump_text.AREA
 TEXT_END = 0x3C000

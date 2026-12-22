@@ -12,7 +12,8 @@ Files (each an object with "entries"; docs/re/text.md has the formats):
   staff.json     staff roll. id = s<page>.<line>, position in tiles; `color` 0 = heading, 1 = name. A-Z 0-9 space ©
   ranking.json   default ranking names, up to 4 cells (tbl/cells.tbl), with the score of the row
 
-An entry without English keeps its Japanese.
+An entry without English keeps its Japanese, except in messages.json: the English font has no kana, so such a string shows
+its marker, "[id] The quick brown fox..." (layout.py, which also says what fits).
 """
 import argparse
 import json
@@ -22,6 +23,7 @@ import sys
 
 import blocks
 import dump_text
+import layout
 import rebuild
 from tbl import Table
 
@@ -133,9 +135,13 @@ def text(entry, lang):
     return (entry[lang], lang) if entry.get(lang) else (entry["jp"], "jp")
 
 
+def message(entry):
+    """The text of an English build: a string without English shows its marker, as the font has no kana left."""
+    return entry.get("en") or layout.marker(entry)
+
+
 def encode_message(entry, lang="en"):
-    s, lang = text(entry, lang)
-    return table(lang).encode(s)
+    return table(lang).encode(entry["jp"] if lang == "jp" else message(entry))
 
 
 def encode_staff(entry, lang="en"):
@@ -207,12 +213,13 @@ def write_ranking(rom, entries, lang="en"):
     rom[RANKING:RANKING + len(data)] = data
 
 
-def apply(d, lang="en"):
-    """(ROM with staff roll and ranking names written, message strings for rebuild.pack)"""
+def apply(d, lang="en", script=None):
+    """(ROM with staff roll and ranking names written, message strings for rebuild.pack). `script` as in problems()."""
+    script = script or {name: load(name) for name in SOURCES}
     rom = bytearray(d)
-    write_staff(rom, load("staff"), lang)
-    write_ranking(rom, load("ranking"), lang)
-    return bytes(rom), messages(load("messages"), lang)
+    write_staff(rom, script["staff"], lang)
+    write_ranking(rom, script["ranking"], lang)
+    return bytes(rom), messages(script["messages"], lang)
 
 
 # ---- commands ----

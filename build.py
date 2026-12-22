@@ -1,10 +1,11 @@
 """Build the English ROM: build/samegame_en.sfc from rom/Same Game (Japan).sfc.
 
-    python -X utf8 build.py
+    python -X utf8 build.py              the translation; a message without English shows its marker
+    python -X utf8 build.py --marker     build/samegame_marker.sfc: every message as "[id] The quick brown fox..." at the
+                                         full width of its box, every staff roll line as wide as the screen allows
 
-Checks the dump against rom.sha1 first, writes the text of script/ (tools/gametext.py), and packs graphics and strings
-back (tools/rebuild.py). An entry without English keeps its Japanese; with no English at all the output is identical to
-the original.
+Checks the dump against rom.sha1 first, writes the text of script/ (tools/gametext.py), adds the message font and its
+engine patch (tools/engine.py), and packs graphics and strings back (tools/rebuild.py).
 """
 import sys
 from pathlib import Path
@@ -13,25 +14,38 @@ ROOT = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "tools"))
 
 import check_rom  # noqa: E402
+import engine  # noqa: E402
 import gametext  # noqa: E402
 import rebuild  # noqa: E402
 
 SRC = ROOT / "rom" / "Same Game (Japan).sfc"
 OUT = ROOT / "build" / "samegame_en.sfc"
+MARKER = ROOT / "build" / "samegame_marker.sfc"
 
 
-def build(out=OUT):
+def build(out=OUT, script=None):
+    """`script`: {file name: entries} instead of script/ (test builds)."""
     check_rom.check()
     original = SRC.read_bytes()
     blocks, _ = rebuild.unpack(original)
-    base, strings = gametext.apply(original)
-    rom, _ = rebuild.pack(base, blocks, strings)
+    base, strings = gametext.apply(original, script=script)
+    rom, _ = rebuild.pack(engine.apply(base), blocks, strings)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(rom)
     return out
 
 
+def marker_script():
+    script = {name: gametext.load(name) for name in gametext.SOURCES}
+    for e in script["messages"]:
+        e["en"] = ""
+    for e in script["staff"]:  # "S01 1 THE QUICK ...": the roll has capitals and digits only
+        text = f"{e['id'].upper().replace('.', ' ')} THE QUICK BROWN FOX JUMPS OVER"
+        e["en"] = text[:32 - e["x"]].rstrip()
+    return script
+
+
 if __name__ == "__main__":
-    path = build()
+    path = build(MARKER, marker_script()) if "--marker" in sys.argv[1:] else build()
     print(f"built {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")

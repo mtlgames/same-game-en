@@ -33,7 +33,7 @@ Code - 0x20 = glyph number.
 | D0-D6 | → ♪ ？ ！ ♡ ♯ ♬ |
 | others | solid blocks: unused |
 
-There is **no lowercase** and no Latin punctuation: phase 5 draws those glyphs (0x26-0x9D is free once no kana is left).
+There is **no lowercase** and no Latin punctuation, so an English build has its own font and codes: see "English engine".
 
 ## Control codes (jump table `$81:9E05`) - none takes an argument (verified from the handlers)
 
@@ -59,8 +59,24 @@ Names in the script (`tbl/jp.tbl`): 01 `{nl}`, 05-07 `{pal0}` `{pal1}` `{pal4}`,
 | 12 | sets `$0587` = 1; it sits before で〜す and ね〜 | the speaker's gesture: seen in the emulator, she cheers at つめがめで〜す (scene `pz_greeting`) |
 | 13, 14 | nothing | verified (code) |
 
-The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, so the puzzle-mode window is probably 3 lines of
-16-17 characters: a **guess** until phase 5 measures it.
+The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, but it is not what clears the puzzle panel: the callers
+use `$81:B9B6`, which restores the panel's rows 3-20.
+
+## English engine (phase 5) - verified (`tools/marker_check.py`: every ink and shadow pixel of 100 strings in VRAM)
+
+- `asm/vwf.asm` packs glyphs pixel by pixel into the original's tile slots; hooks at `$81:9C9F` (start of a string) and
+  `$81:9D49` (draw a character), code at `$81:F5A0`, variables at `$7E:1F00-1F47`. `tools/engine.py` applies it and lists
+  every place it writes. Letters come every 3 frames (was 5); digits, letters and `?` make the typing sound.
+- Font: `font/message.txt` (drawn for this project), packed by `tools/msgfont.py` over the original font (3E000), widths
+  at 3E800. Codes: `tbl/en.tbl` = ASCII, then ♪ ♥ → © at 80-83; 7F = nothing, printed for a number's leading zeros.
+- A new tile starts at a line, a menu item and a colour change; so a colour change inside a word leaves a gap up to 7 px.
+  Ink over a shadow takes the palette's colour 3, near white, as in the original: coloured words look patchy (no shown
+  string has any).
+- `tools/layout.py` knows the boxes and is the lint: width per box in `docs/boxes.tsv`, lines per box, 64 px on the last
+  line of a string that waits (the ▼ stands at a fixed place), at most 64 tiles a string, items start with a space.
+- All panel strings are drawn at tile 21,7. The panel fits 72 px (12-13 letters) x 4 lines above the girl, 7 in the editor.
+  The demo line is a ticker on a 256 px ring.
+- A message without English shows `[id] The quick brown fox...`; `build.py --marker` does so for all.
 
 ## Drawing - verified (disassembly; the demo read こ at `$C3:E1A0`; DMA log and VRAM dump of the demo)
 
@@ -70,8 +86,8 @@ The clear routine (`$81:9C66`) loops over 6 tile rows of 17 cells, so the puzzle
   is file 3E000-3EB6F) and queues it as two 2bpp tiles for BG3: ink on plane 0, a shadow one pixel right and down on
   plane 1.
 - Glyphs go to a ring of 64 slots from VRAM word `$5800` (counter `$0568`, tile `$100` + 2 x slot); every character
-  drawn takes a new slot. **A screen with more than 64 characters overwrites its first ones**: check long English
-  menus in the phase 5 spike.
+  drawn takes a new slot. A screen with more than 64 characters overwrites its first ones; the English engine takes a
+  slot per 8 px instead, and `layout.py` checks the count.
 - Callers of `$81:9C9F`: 0x1918A (demo line), 0x1A6C9-0x1AAEE (editor), 0x1B6EE-0x1BA6E (puzzle mode): 18 calls, the
   same 18 in a raw byte search as in the trace. Puzzle mode takes `$49` from the goal type `$1918` (0.00-0.11), the
   praise table 0x1B75D (0.12-0.19, one byte per puzzle) or a constant (0.20, 0.23-0.25).

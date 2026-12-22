@@ -22,8 +22,11 @@ address & 0x3FFFFF.
 ## Free-space candidates (runs of 0xFF; filled with noise except 3EB70-3F000 and the end of 37CDF-3C000: 64 scenes unchanged)
 
 062EF-08000, 0EB05-0FFA0, 10000-18000, 1F59A-28000, 2E02E-37800, 37CDF-3C000, 3EB70-3F000 (0x00), 3F058-40000,
-731B0-80000, 9E1A3-A0000, F6A60-100000. In use by the build: 2E030-2E400 (longer staff roll pages). About 200 KiB, so no expansion should be needed. The lower half of each bank is
+731B0-80000, 9E1A3-A0000, F6A60-100000. In use by the build: 1F5A0-1FA00 (engine patch), 2E030-2E400 (longer staff roll pages). About 200 KiB, so no expansion should be needed. The lower half of each bank is
 only reachable as `$C0-$CF:0000-7FFF`.
+
+Free RAM: `$7E:1D40-1FBF`, cleared at boot, then never written in any of the 64 scenes (write hooks) nor named in the
+traced code. `$1F00-1F47` belong to the English engine. `$0CB0-0E7F` looks free in the code but is the sprite buffer.
 
 ## Compression - verified (`tools/lz.py`; all 125 blocks unpack and pack back to the same bytes)
 

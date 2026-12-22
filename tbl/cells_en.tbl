@@ -1,0 +1,66 @@
+# English name-entry alphabet: 16x16 cells of the tile blocks 4A0B6 + 4B997, same numbering as tbl/cells.tbl (decision D11).
+# 32, 33 and 38 have a meaning in the keyboard code ($82:ACE4), so no letter goes there; 32 and 33 are no keys any more.
+# The cells are redrawn in phase 6 (docs/re/graphics.md, rows 9-11).
+00=
+01=A
+02=B
+03=C
+04=D
+05=E
+06=F
+07=G
+08=H
+09=I
+0A=J
+0B=K
+0C=L
+0D=M
+0E=N
+0F=O
+10=P
+11=Q
+12=R
+13=S
+14=T
+15=U
+16=V
+17=W
+18=X
+19=Y
+1A=Z
+1B=a
+1C=b
+1D=c
+1E=d
+1F=e
+20=f
+21=g
+22=h
+23=i
+24=j
+25=k
+26=l
+27=m
+28=n
+29=o
+2A=p
+2B=q
+2C=r
+2D=s
+2E=t
+2F=u
+30=v
+# the space key's sign on the keyboard
+31=\s
+34=w
+35=x
+36=y
+37=z
+# the key that ends the entry
+38=終
+39=.
+3A=!
+3B=?
+3C=-
+3D=&
+3E=♥

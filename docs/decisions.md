@@ -18,3 +18,5 @@ skill's default.
 | D7 | 2026-12-22 | Existing saves, memory cards, savestates | the user's, none | None provided; build the debug tool as usual. |
 | D8 | 2026-12-22 | Review agent for independent reviews | claude, codex, opencode, antigravity | `claude:claude-opus-5-6:high`, through the skill's `scripts/review_agent.py`. Set by the harness prompt, which wins over this file. |
 | D9 | 2026-12-22 | Git identity, publishing | - | Identity already set: don't change it. Commit and push to main; never run `gh release create` or change the repo's visibility. The run ends at a built and verified release zip. |
+| D10 | 2026-12-23 | Message font (agent, pre-approved by D6) | fixed 8 px; proportional | Proportional, own font: a puzzle panel line is 72 px, 9 fixed letters but 12-13 proportional ones, which avoids abbreviations (D4). |
+| D11 | 2026-12-23 | Name-entry alphabet (agent, pre-approved by D6) | capitals and digits; capitals and small letters | A-Z, a-z, `. ! ? - & ♥`, space, END in the 16x16 cells, 4 letters a name (`tbl/cells_en.tbl`). No digits, like the original keyboard. Names stay 4 cells: the save format holds 4 bytes. |

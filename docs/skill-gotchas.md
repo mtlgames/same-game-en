@@ -37,3 +37,6 @@
   `03={dakuten}` control entry for the odd case: roundtrip exact, and the script reads as normal kana.
 - setup.md: the template's `.gitignore` has `tools/*/` without `!tools/emu-config/`, so the committed emulator settings
   are ignored until that line is added.
+- platform-snes.md (Assemblers): asar 1.91 warns that `warnpc` and `math pri` are deprecated: write `assert pc() <= $xxxxxx` and start the patch with `asar 1.90`.
+- pipeline.md (Marker build): dump the text layer from VRAM (tilemap + glyph slots) for every string and compare it with the font tables, ink and shadow: 100 strings checked pixel by pixel, no eyes needed, and the lint and the engine cannot disagree.
+- emulator-qa.md (Hooks): when looking for free RAM with a write hook, log each PC once per 16 bytes and skip the boot clear. Logging only the first write shows nothing but the clear.
