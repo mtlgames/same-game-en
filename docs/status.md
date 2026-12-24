@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release (done: v1.0 built and verified, not published). Last build (2026-12-23): sha1 93d87f51, smoke
-  passes, every screen toured and reviewed on it.
+- **Phase:** 9. Release (done: v1.0 published 2026-12-24, D16). Released build: sha1 93d87f51, smoke passes, every
+  screen toured and reviewed on it; the owner's human QA session filed no reports.
 - **Done:**
   - Phase 0, setup (2026-12-22): repo wired, MesenCE qa-3, asar 1.91 and Flips 198 in `tools/`; `emu.py --selfcheck`
     passes on the original ROM; the Claude Code guard blocked the canary in session; keyboard input works in the Mesen
@@ -49,7 +49,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     sheets in two passes and five playtests (`bugs.md`, `playtester-brief.md`): whole games and matches in every mode, a
     second controller, right and wrong passwords, editor puzzles and progress after a restart. One bug, fixed: "1 WIN A
     MATCH". Its scene `ura_match_end` is new in the tour. README, the zip's README (`docs/zip/`) and page images are done.
-- **Next:** publishing v1.0 is the owner's call (skill, `references/pipeline.md`, Publish). After any script edit run
+- **Next:** player bug reports (GitHub issues). `tools/clean.py --yes` ran after the release: before new work, redo
+  Setup in AGENTS.md (emulator, asar, flips) and `build.py`. After any script edit run
   `tools/review.py text` and `story` again, after any build change `qa.py tour`, `manifest` and `vqa.py`, then release.py.
 - **Not tested:** real hardware, memory packs with extra pieces and puzzles (none available); both are in the READMEs. Only
   toured, not played: PERFECT! after a real cleared board, puzzles after 4 (except 10).
